@@ -21,7 +21,8 @@ project:
     and in two cases not edge-to-edge, a covering argument from local charts
     at the corners and sides of finitely many pentagons; James's tiling of his
     pentagon made exact in one parameter over the whole family. The
-    definitions and library of DICTO's Part I and Part II entries are carried
+    definitions and library of DICTO's Part I entry (PALOMAR-2026-12-06-000062)
+    and Part II entry (PALOMAR-2026-12-12-000015 v1) are carried
     over unchanged. This formalises Theorem 1 of DICTO's paper #135.
   authors:
     - "DICTO"
@@ -64,7 +65,9 @@ sources:
       fills space. These constructions supply the pieces of the Lean entry
       and the route of each proof, except 7-X-0, 7-XV and 7-XV-0 (our
       reconstructions) and the pentagonal prisms, for which the plane tilings
-      are built here. His Federico numbers and edge counts are not formalised.
+      are built here. His Federico numbers and edge counts are not formalised;
+      nor are the inclined prisms 7-III to 7-IX and the other leans of 7-II
+      (he lists 7-I to 7-IX as right or inclined).
     author_endorsement: "n/a"
   - title: "On the dodecahedral space-fillers"
     authors:
@@ -164,13 +167,20 @@ fidelity:
     parameters, as a parameterized realization of its family; different
     parameter values can give similar pieces. (2) The prisms over types 2
     and 6 to 9 are stated in the normal forms of Section 4 of the paper,
-    under the convexity of the pentagon (shown satisfiable at a stated
-    member); types 3 and 4 are carried to every position and size by
+    under the convexity of the pentagon (shown satisfiable, outside the
+    compared theorems, by t2_member, t2s_convex, t6_member, t7_member,
+    t8_member and t9_member; the exact convex ranges are not formalised); types 3 and 4 are carried to every position and size by
     rotation-dilation (t3C_fillsSpace, t4C_fillsSpace). (3) 7-X-0, 7-XV and
     7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
     of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
     form (7-II-s, 7-III-s, 7-IX-s, 7-XII, 7-XV, 7-XX). (5) FillsSpace allows
-    any isometries, reflections included.
+    any isometries, reflections included. (6) Members are covered up to
+    similarity; invariance under position and size is formalised for types
+    3 and 4 only (7-V in normal position, A = 0, AB = AE = 1). (7) Several
+    theorems hold on a larger set than the heptahedral members (all slopes
+    and cuts, closed ranges); the extra members are other convex solids.
+    goldberg7XIII0, goldberg7XIV0, goldberg7XVIII0 and goldberg7XXII0 are
+    special cases of the family theorems.
 
 review:
   status: "self-assessed"
@@ -178,7 +188,8 @@ review:
     - "none"
   notes: >-
     The statement file was compared with #135 (correspondence table in
-    README.md). Outside the repository, on the release commit: a copy of the
+    README.md). Outside the repository, on the entry's Lean files (identical in the
+    release commit): a copy of the
     entry with the 7-I hypothesis |s| <= 1/2 changed to |s| <= 1 is rejected
     by the comparator ("theorem statement do not match"). The paper has not
     had human peer review.
@@ -195,7 +206,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7Is_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-I-s (half of a symmetric type-1 prism through its 2-fold axis)."
+      note: "7-I-s (half of a splayed symmetric type-1 prism through its 2-fold axis)."
     - source: "#135 Theorem 1, 7-II"
       lean: "GoldbergRevisited.Heptahedra.goldberg7II_fillsSpace"
       module: "Challenge"
@@ -250,7 +261,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7V_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-V."
+      note: "7-V in normal position (A = 0, AB = AE = 1)."
     - source: "#135 Theorem 1, 7-VI"
       lean: "GoldbergRevisited.Heptahedra.goldberg7VI_fillsSpace"
       module: "Challenge"
@@ -280,7 +291,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7X_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-X."
+      note: "7-X (m w > L/2); for 0 < m w < L/2 the half is 7-I-s on the house pentagon."
     - source: "#135 Theorem 1, 7-X-0"
       lean: "GoldbergRevisited.Heptahedra.goldberg7X0_fillsSpace"
       module: "Challenge"
@@ -459,5 +470,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
-  credits as listed under sources: Goldberg (1978, 1981); Kershner;
-  Reinhardt; James.
+  credits as listed under sources and as cited in the paper: Goldberg
+  (1978, 1981); Kershner; Reinhardt; James.

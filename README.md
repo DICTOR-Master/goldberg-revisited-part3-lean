@@ -18,7 +18,8 @@ Goldberg's heptahedra fill space (sources in the paper, Section 7). Question ans
 Goldberg's table fill space, for every member of its family? Yes, with the prisms as stated above.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
-paper #129, registered on Palomar as PALOMAR-2026-12-06-000062) and the Part II library (paper #134): their definitions
+paper #129, registered on Palomar as PALOMAR-2026-12-06-000062) and DICTO's Part II entry ([goldberg-revisited-part2-lean](https://github.com/DICTOR-Master/goldberg-revisited-part2-lean),
+paper #134, registered on Palomar as PALOMAR-2026-12-12-000015 v1): their definitions
 and library are carried over unchanged, and the Part III definitions follow them in the same definitions block.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
@@ -36,7 +37,7 @@ planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged
 | Lean theorem (`GoldbergRevisited.Heptahedra.`) | Goldberg symbol(s) |
 |---|---|
 | `goldberg7I_fillsSpace` | 7-I, right or inclined prism over every type-1 pentagon |
-| `goldberg7Is_fillsSpace` | 7-I-s (half of a symmetric type-1 prism through its 2-fold axis) |
+| `goldberg7Is_fillsSpace` | 7-I-s (half of a splayed symmetric type-1 prism through its 2-fold axis) |
 | `goldberg7II_fillsSpace` | 7-II, right prisms over type-2 pentagons in the normal form of Section 4 |
 | `goldberg7IIs_fillsSpace` | 7-II-s, and 7-II-s-0 at the slopes through two corners |
 | `goldberg7IIi_along` | inclined 7-II, lateral edges leaning along the glide axis |
@@ -47,13 +48,13 @@ planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged
 | `goldberg7IV_fillsSpace` | 7-IV in normal position |
 | `t4C_fillsSpace` | 7-IV in every position and size (rotation-dilation) |
 | `goldberg7IVs_fillsSpace` | 7-IV-s |
-| `goldberg7V_fillsSpace` | 7-V |
+| `goldberg7V_fillsSpace` | 7-V in normal position (A = 0, AB = AE = 1) |
 | `goldberg7VI_fillsSpace` | 7-VI (normal form, Section 4) |
 | `goldberg7VII_fillsSpace` | 7-VII (normal form, Section 4) |
 | `goldberg7VIII_fillsSpace` | 7-VIII (normal form, Section 4) |
-| `goldberg7IX_fillsSpace` | 7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family |
+| `goldberg7IX_fillsSpace` | 7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family (pentagon convex) |
 | `goldberg7IXs_fillsSpace` | 7-IX-s, and 7-IX-s-0 at m = ±H/2, ±H |
-| `goldberg7X_fillsSpace` | 7-X |
+| `goldberg7X_fillsSpace` | 7-X (m w > L/2); for 0 < m w < L/2 the half is 7-I-s on the house pentagon |
 | `goldberg7X0_fillsSpace` | 7-X-0 (our reconstruction) |
 | `goldberg7XI_fillsSpace` | 7-XI |
 | `goldberg7XII_fillsSpace` | 7-XII (0 < t < b) and 7-XII-0 (t = b) |
@@ -101,6 +102,8 @@ whether Goldberg's list is complete (open); the check of his table and text (Sec
 Dehn invariants. 7-X-0, 7-XV and 7-XV-0 are our reconstructions (the text gives no construction); 7-XVIII and 7-XVIII-0
 follow our reading of the cell of Goldberg's 1981 paper. FillsSpace allows any isometries, reflections included.
 
+The theorems for 7-II (right and inclined), 7-VI, 7-VII, 7-VIII and 7-IX assume that the pentagon is strictly convex (`ConvexPos5`). The library shows this satisfiable, outside the 54 compared theorems: `t2_member` (type 2 at a₂ = 1, b₁ = −1/2, b₂ = 3, l = 1/2), `t2s_convex` (a symmetric type-2 member), `t6_member` (t = 1/2), `t7_member` (t = 1/4), `t8_member` (t = 1/2) and `t9_member` (w = 1/3). The exact convex ranges are not formalised. Members are covered up to similarity: invariance under position and size is formalised for types 3 and 4 only (7-V is stated in normal position, A = 0, AB = AE = 1). Several theorems hold on a larger set than the heptahedral members (all slopes and cuts, closed ranges); the extra members are other convex solids (for example the 8-faced halves of Section 4.7). `goldberg7XIII0`, `goldberg7XIV0`, `goldberg7XVIII0` and `goldberg7XXII0` are special cases of the family theorems.
+
 ## Checking
 
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
@@ -113,11 +116,13 @@ bash scripts/verify-comparator.sh
 
 The definitions block of `Challenge.lean` is a verbatim copy of `GoldbergRevisited/Statement.lean` (Parts I and II,
 then the Part III definitions in namespace `Heptahedra`), in one module; `scripts/compare_statements.py` checks it. Axioms: `propext`, `Classical.choice`,
-`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems; the comparator rejects a copy of the
-entry with one hypothesis changed.
+`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems, and the comparator rejects a copy of the
+entry with one hypothesis changed (both run on the entry's Lean files, identical in this commit).
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the
 paper has not had human peer review.
+
+Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ## Licence
 
