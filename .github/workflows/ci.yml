@@ -123,10 +123,11 @@ jobs:
         # memory)" when Lake started its many source-link processes; extra swap and memory overcommit let those start.
         run: |
           sudo sysctl -w vm.overcommit_memory=1
-          sudo fallocate -l 16G /docbuild.swap
-          sudo chmod 600 /docbuild.swap
-          sudo mkswap /docbuild.swap
-          sudo swapon /docbuild.swap
+          if [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 45 ]; then SW=/mnt/docbuild.swap; SZ=40G; else SW=/docbuild.swap; SZ=24G; fi
+          sudo fallocate -l $SZ $SW
+          sudo chmod 600 $SW
+          sudo mkswap $SW
+          sudo swapon $SW
           free -g
       - name: Build doc-gen4 output
         working-directory: docbuild
