@@ -167,9 +167,9 @@ fidelity:
     parameters, as a parameterized realization of its family; different
     parameter values can give similar pieces. (2) The prisms over types 2
     and 6 to 9 are stated in the normal forms of Section 4 of the paper,
-    under the convexity of the pentagon (shown satisfiable, outside the
-    compared theorems, by t2_member, t2s_convex, t6_member, t7_member,
-    t8_member and t9_member; the exact convex ranges are not formalised); types 3 and 4 are carried to every position and size by
+    under the convexity of the pentagon (shown satisfiable, among the
+    compared theorems, by t2_member, t6_member, t7_member, t8_member and
+    t9_member; the exact convex ranges are not formalised); types 3 and 4 are carried to every position and size by
     rotation-dilation (t3C_fillsSpace, t4C_fillsSpace). (3) 7-X-0, 7-XV and
     7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
     of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
@@ -467,6 +467,31 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "7-XXXV."
+    - source: "#135 Theorem 1 and Section 4, type 2"
+      lean: "GoldbergRevisited.Heptahedra.t2_member"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex member of the type-2 normal form (a2 = 1, b1 = -1/2, b2 = 3, l = 1/2): the convexity hypothesis is satisfiable."
+    - source: "#135 Theorem 1 and Section 4, type 6"
+      lean: "GoldbergRevisited.Heptahedra.t6_member"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex member of the type-6 normal form (t = 1/2): the convexity hypothesis is satisfiable."
+    - source: "#135 Theorem 1 and Section 4, type 7"
+      lean: "GoldbergRevisited.Heptahedra.t7_member"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex member of the type-7 normal form (t = 1/4): the convexity hypothesis is satisfiable."
+    - source: "#135 Theorem 1 and Section 4, type 8"
+      lean: "GoldbergRevisited.Heptahedra.t8_member"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex member of the type-8 normal form (t = 1/2): the convexity hypothesis is satisfiable."
+    - source: "#135 Theorem 1 and Section 4, type 9 (James)"
+      lean: "GoldbergRevisited.Heptahedra.t9_member"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex member of the type-9 (James) normal form (w = 1/3): the convexity hypothesis is satisfiable."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

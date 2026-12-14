@@ -27,7 +27,7 @@ section `automation`.
 
 ## The result
 
-`Challenge.lean` states 54 theorems in the namespace `GoldbergRevisited.Heptahedra`; `Solution.lean` proves them. Each
+`Challenge.lean` states 59 theorems in the namespace `GoldbergRevisited.Heptahedra`; `Solution.lean` proves them. Each
 heptahedron is defined as the convex hull of the corners of its construction (or the part of a parent solid cut off by
 planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged:
 `∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g`.
@@ -102,7 +102,7 @@ whether Goldberg's list is complete (open); the check of his table and text (Sec
 Dehn invariants. 7-X-0, 7-XV and 7-XV-0 are our reconstructions (the text gives no construction); 7-XVIII and 7-XVIII-0
 follow our reading of the cell of Goldberg's 1981 paper. FillsSpace allows any isometries, reflections included.
 
-The theorems for 7-II (right and inclined), 7-VI, 7-VII, 7-VIII and 7-IX assume that the pentagon is strictly convex (`ConvexPos5`). The library shows this satisfiable, outside the 54 compared theorems: `t2_member` (type 2 at a₂ = 1, b₁ = −1/2, b₂ = 3, l = 1/2), `t2s_convex` (a symmetric type-2 member), `t6_member` (t = 1/2), `t7_member` (t = 1/4), `t8_member` (t = 1/2) and `t9_member` (w = 1/3). The exact convex ranges are not formalised. Members are covered up to similarity: invariance under position and size is formalised for types 3 and 4 only (7-V is stated in normal position, A = 0, AB = AE = 1). Several theorems hold on a larger set than the heptahedral members (all slopes and cuts, closed ranges); the extra members are other convex solids (for example the 8-faced halves of Section 4.7). `goldberg7XIII0`, `goldberg7XIV0`, `goldberg7XVIII0` and `goldberg7XXII0` are special cases of the family theorems.
+The theorems for 7-II (right and inclined), 7-VI, 7-VII, 7-VIII and 7-IX assume that the pentagon is strictly convex (`ConvexPos5`). This is shown satisfiable among the compared theorems: `t2_member` (type 2 at a₂ = 1, b₁ = −1/2, b₂ = 3, l = 1/2), `t6_member` (t = 1/2), `t7_member` (t = 1/4), `t8_member` (t = 1/2) and `t9_member` (w = 1/3); the library also has `t2s_convex` (a symmetric type-2 member). The exact convex ranges are not formalised. Members are covered up to similarity: invariance under position and size is formalised for types 3 and 4 only (7-V is stated in normal position, A = 0, AB = AE = 1). Several theorems hold on a larger set than the heptahedral members (all slopes and cuts, closed ranges); the extra members are other convex solids (for example the 8-faced halves of Section 4.7). `goldberg7XIII0`, `goldberg7XIV0`, `goldberg7XVIII0` and `goldberg7XXII0` are special cases of the family theorems.
 
 ## Checking
 
@@ -116,8 +116,9 @@ bash scripts/verify-comparator.sh
 
 The definitions block of `Challenge.lean` is a verbatim copy of `GoldbergRevisited/Statement.lean` (Parts I and II,
 then the Part III definitions in namespace `Heptahedra`), in one module; `scripts/compare_statements.py` checks it. Axioms: `propext`, `Classical.choice`,
-`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems, and the comparator rejects a copy of the
-entry with one hypothesis changed (both run on the entry's Lean files, identical in this commit).
+`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) are run on the 59 theorems by the official Palomar workflow.
+Control: a copy of `Challenge.lean` with the 7-I hypothesis |s| ≤ 1/2 changed to |s| ≤ 1 is rejected by the statement
+check. `CLAIMS.md` maps every claim of the paper to the theorems that prove it.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the
 paper has not had human peer review.

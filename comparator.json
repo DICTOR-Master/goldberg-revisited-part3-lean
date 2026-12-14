@@ -55,7 +55,12 @@
     "GoldbergRevisited.Heptahedra.goldberg7XXXIV_fillsSpace",
     "GoldbergRevisited.Heptahedra.goldberg7XXXIV1_fillsSpace",
     "GoldbergRevisited.Heptahedra.goldberg7XXXIV2_fillsSpace",
-    "GoldbergRevisited.Heptahedra.goldberg7XXXV_fillsSpace"
+    "GoldbergRevisited.Heptahedra.goldberg7XXXV_fillsSpace",
+    "GoldbergRevisited.Heptahedra.t2_member",
+    "GoldbergRevisited.Heptahedra.t6_member",
+    "GoldbergRevisited.Heptahedra.t7_member",
+    "GoldbergRevisited.Heptahedra.t8_member",
+    "GoldbergRevisited.Heptahedra.t9_member"
   ],
   "definition_names": [],
   "permitted_axioms": [

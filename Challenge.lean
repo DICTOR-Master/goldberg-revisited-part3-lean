@@ -917,5 +917,15 @@ theorem goldberg7XXXIV2_fillsSpace (t : ℝ) : FillsSpace (goldberg7XXXIV2 t) :=
   sorry
 theorem goldberg7XXXV_fillsSpace : FillsSpace goldberg7XXXV := by
   sorry
+theorem t2_member : ConvexPos5 (t2A 1 (-1/2) 3 (1/2)) (t2B 1 (-1/2) 3 (1/2)) (t2C 1 (-1/2) 3 (1/2)) (t2D 1 (-1/2) 3 (1/2)) (t2E 1 (-1/2) 3 (1/2)) := by
+  sorry
+theorem t6_member : ConvexPos5 (t6A (1/2)) (t6B (1/2)) (t6C (1/2)) (t6D (1/2)) (t6E (1/2)) := by
+  sorry
+theorem t7_member : ConvexPos5 (t7A (1/4)) (t7B (1/4)) (t7C (1/4)) (t7D (1/4)) (t7E (1/4)) := by
+  sorry
+theorem t8_member : ConvexPos5 (t8A (1/2)) (t8B (1/2)) (t8C (1/2)) (t8D (1/2)) (t8E (1/2)) := by
+  sorry
+theorem t9_member : ConvexPos5 (t9P0A (1/3)) (t9P0B (1/3)) (t9P0C (1/3)) (t9P0D (1/3)) (t9P0E (1/3)) := by
+  sorry
 end Heptahedra
 end GoldbergRevisited
