@@ -11,9 +11,4 @@ isometric copies cover space, have pairwise disjoint interiors and are locally f
 - Proposition 2, 7-IX: for every w with w^2 + 4w - 1 > 0 and 1 - w - w^2 > 0 for which the pentagon is convex, the right prism of every height over James's pentagon fills space; w = 1/3 meets the hypotheses :: construction :: goldberg7IX_fillsSpace, t9_member :: quantified over the whole one-parameter family and every height
 - Proposition 4, inclined 7-II: for every convex type-2 pentagon in normal form, every height and every real lean, the prisms leaning along and across the glide axis fill space :: construction :: goldberg7IIi_along, goldberg7IIi_across :: quantified over every pentagon of the normal form, every height H > 0 and every real κ
 
-Not formalised (stated in the paper with their own proofs or as computations):
-- Proposition 3 (columns: a prism fills space when the pentagon squeezed along the lean tiles the plane) as a general
-  statement; the inclined 7-I and 7-II are proved directly (goldberg7I_fillsSpace, goldberg7IIi_along, goldberg7IIi_across).
-- The search finding no lean beyond the right prism for the other pentagon types; the remaining inclined prisms are open.
-- That Goldberg's list is complete; the identification of each rebuilt solid with Goldberg's drawing (Table 1 and
-  Section 5 of the paper give the reading; 7-X-0, 7-XV and 7-XV-0 are our reconstructions).
+Not formalised (stated in the paper with their own proofs or as computations): Proposition 3 (columns: a prism fills space when the pentagon squeezed along the lean tiles the plane) as a general statement; the inclined 7-I and 7-II are proved directly (goldberg7I_fillsSpace, goldberg7IIi_along, goldberg7IIi_across); The search finding no lean beyond the right prism for the other pentagon types; the remaining inclined prisms are open; That Goldberg's list is complete; the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 5 of the paper give the reading; 7-X-0, 7-XV and 7-XV-0 are our reconstructions).
