@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaClam
 public import GoldbergRevisited.PentaColumns
+public import GoldbergRevisited.HexaCertXVI  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -11,7 +12,7 @@ public import GoldbergRevisited.PentaColumns
 M. Goldberg, On the space-filling hexahedra, Geom. Dedicata 6 (1977) §8: the pentahedron 5-XII (Part I, which fills
 space for every member) is cut through its 2-fold axis Y-Y by the plane that meets the line of `CF` at height
 `ζ > 2a + h` (it cuts `AD` only); the half-turn about Y-Y (`refl30` with translation `(0, 0, 3a + h)`) exchanges the
-halves (`fillsSpace_half`).
+halves (`fillsSpace_half_pair`).
 
 The clipping is done in the equilateral-prism frame `(u, v, z) ↦ (u + v/2, √3/2 · v, z)` (`prismE`), where all
 corners are rational in `a, h, ζ`: the cut is `κ (u - v) + z = (3a + h)/2`, `κ = ζ - (3a + h)/2`, and in space it is
@@ -234,7 +235,7 @@ theorem goldberg6XV_fillsSpace {a h ζ : ℝ} (ha : 0 < a) (hh : 0 < h) (hζ : 2
   set σ := isoR refl30 refl30_ortho !₂[0, 0, 3 * a + h]
   have σc : ∀ z : Space, σ z = !₂[z 0 / 2 + √3 / 2 * z 1, √3 / 2 * z 0 - z 1 / 2, 3 * a + h - z 2] := by
     intro z; ext j; fin_cases j <;> simp [σ, isoR_coord, refl30] <;> ring
-  refine fillsSpace_half (g5XII_fillsSpace a h ha.le hh.le (by linarith))
+  refine fillsSpace_half_pair (g5XII_fillsSpace a h ha.le hh.le (by linarith))
     (by rw [goldberg6XV]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) (convex_convexHull ℝ _) σ (N := N)
     (by intro h0; have := congrArg (fun z : Space => z 2) h0; simp [N] at this) c ?_ ?_ ?_ ?_ ?_ ?_
   · rw [hPeq, hQeq]; exact image_mono hP₀Q₀

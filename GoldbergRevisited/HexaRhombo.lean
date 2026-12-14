@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaCube
+public import GoldbergRevisited.HexaVI  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -367,7 +368,7 @@ theorem volume_cubeVIII : ENNReal.ofReal (1 / 6) ≤ volume (cubeVIII k) := by
   set T5 := convexHull ℝ {C, A, B, D}
   have hsub : T1 ∪ T2 ∪ T3 ∪ T4 ∪ T5 ⊆ cubeVIII k := by
     refine union_subset (union_subset (union_subset (union_subset ?_ ?_) ?_) ?_) ?_ <;>
-      exact tet_sub hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))
+      exact tet_sub_cube hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))
   have axB : (!₂[-1, 1 / 2, 1 / 2] : Space) ≠ 0 := by intro h; have := congrArg (fun z : Space => z 0) h; simp at this
   have axA : (!₂[-1, 0, 1] : Space) ≠ 0 := by intro h; have := congrArg (fun z : Space => z 0) h; simp at this
   have axD : (!₂[-1 / 2, -1 / 2, 1] : Space) ≠ 0 := by intro h; have := congrArg (fun z : Space => z 2) h; simp at this

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HeptaCell
+public import GoldbergRevisited.PentaChart  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

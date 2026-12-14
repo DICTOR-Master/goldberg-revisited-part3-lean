@@ -4,6 +4,7 @@ public import GoldbergRevisited.HexaVI
 public import GoldbergRevisited.HexaXX
 public import GoldbergRevisited.HexaPrisms
 public import GoldbergRevisited.HexaQuad
+public import GoldbergRevisited.HexaXVI  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

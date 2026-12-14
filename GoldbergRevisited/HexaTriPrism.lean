@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaClam
 public import GoldbergRevisited.HexaHouse
+public import GoldbergRevisited.HexaControls  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ lateral vector `(dx, 0, L)` over the isosceles triangle `B₁ (-w, 0, 0)`, `B₂
 parallel ends: it fills space, Part I's `tp_prism_fillsSpace`) is cut by the plane through its axis `x = dx/2`,
 `z = L/2` that meets the ends at `x = -e` and `x = dx + e` (`0 < e < w`): `f(z) = -L x + (dx + 2e) z = L e`. The
 half-turn about the axis, `(x, y, z) ↦ (dx - x, y, L - z)`, maps `Q` to itself and reverses `f` about `L e`
-(`fillsSpace_half`). Of the nine crossing points of the clipping lemma, seven are corners of the piece or the
+(`fillsSpace_half_pair`). Of the nine crossing points of the clipping lemma, seven are corners of the piece or the
 midpoint `(dx/2, 0, L/2)` of two corners, and two lie on the segments from `(dx/2, c, L/2)` to the corners at height
 `c (w - e)/w` (weights `w/(w + 2e)`, `2e/(w + 2e)`).
 -/
@@ -84,7 +85,7 @@ theorem goldberg6XIX_fillsSpace {w c L dx e : ℝ} (hw : 0 < w) (hc : 0 < c) (hL
   have fM : inner ℝ N M = L * e := by rw [fz]; simp [M]; ring
   have hLe : 0 < L * e := mul_pos hL he
   have hLw : L * e < L * w := mul_lt_mul_of_pos_left hew hL
-  refine fillsSpace_half hQf (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) hPv σ (N := N)
+  refine fillsSpace_half_pair hQf (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) hPv σ (N := N)
     (by intro h; have := congrArg (fun z : Space => z 0) h; simp [N] at this; linarith) (L * e) ?_ ?_ ?_ ?_ ?_ ?_
   · -- the piece lies in the prism
     rw [hP]

@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.TruncPrism
 public import GoldbergRevisited.Statement
 public import GoldbergRevisited.Penta5V
+public import GoldbergRevisited.Split  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

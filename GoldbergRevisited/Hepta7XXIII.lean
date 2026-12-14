@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.Hepta7XXI  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -58,7 +59,27 @@ def t24Cert : Cert where
   normals := t24Normals
   tets := [(0, 4, 2, 1), (0, 4, 1, 3), (0, 4, 3, 5)]
 
-theorem t24Cert_check : t24Cert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem t24Cert_base : (t24Cert.orthoOK && t24Cert.normalsOK && t24Cert.detOK && t24Cert.tetsIdxOK && t24Cert.tetSepOK && t24Cert.volOK) = true := by decide +kernel
+theorem t24Cert_reach0 : (t24Cert.allCorners.all fun u => t24Cert.allCorners.all fun w => decide (dotQ (t24Cert.dual 0) u - dotQ (t24Cert.dual 0) w < ((t24Cert.reach : ℚ) + 1) * t24Cert.delta)) = true := by decide +kernel
+theorem t24Cert_reach1 : (t24Cert.allCorners.all fun u => t24Cert.allCorners.all fun w => decide (dotQ (t24Cert.dual 1) u - dotQ (t24Cert.dual 1) w < ((t24Cert.reach : ℚ) + 1) * t24Cert.delta)) = true := by decide +kernel
+theorem t24Cert_reach2 : (t24Cert.allCorners.all fun u => t24Cert.allCorners.all fun w => decide (dotQ (t24Cert.dual 2) u - dotQ (t24Cert.dual 2) w < ((t24Cert.reach : ℚ) + 1) * t24Cert.delta)) = true := by decide +kernel
+theorem t24Cert_row0 : t24Cert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row1 : t24Cert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row2 : t24Cert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row3 : t24Cert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row4 : t24Cert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row5 : t24Cert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row6 : t24Cert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row7 : t24Cert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row8 : t24Cert.sepRow ⟨8, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row9 : t24Cert.sepRow ⟨9, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row10 : t24Cert.sepRow ⟨10, by decide⟩ = true := by decide +kernel
+theorem t24Cert_row11 : t24Cert.sepRow ⟨11, by decide⟩ = true := by decide +kernel
+theorem t24Cert_check : t24Cert.check = true :=
+  Cert.check_of_parts t24Cert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [t24Cert_reach0, t24Cert_reach1, t24Cert_reach2])
+    (fun i => by fin_cases i; exacts [t24Cert_row0, t24Cert_row1, t24Cert_row2, t24Cert_row3, t24Cert_row4, t24Cert_row5, t24Cert_row6, t24Cert_row7, t24Cert_row8, t24Cert_row9, t24Cert_row10, t24Cert_row11])
 
 /-- **Goldberg's 7-XXIV**: the half `x ≤ 0` of the ten-of-diamonds (its corners) -/
 def goldberg7XXIV : Set Space :=

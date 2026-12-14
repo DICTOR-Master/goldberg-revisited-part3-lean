@@ -163,7 +163,7 @@ theorem cubeX_null {j j' : Fin 3} (h : j ≠ j') : volume (cycR j '' cubeX k ∩
   · exact absurd rfl h
 
 omit hk0 hk1 in
-theorem tet_sub {S : Set Space} (hS : Convex ℝ S) {a b c d : Space} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S)
+theorem tet_sub_cube {S : Set Space} (hS : Convex ℝ S) {a b c d : Space} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S)
     (hd : d ∈ S) : convexHull ℝ {a, b, c, d} ⊆ S := by
   apply convexHull_min _ hS
   intro v hv
@@ -181,9 +181,9 @@ theorem volume_cubeX : ENNReal.ofReal (1 / 3) ≤ volume (cubeX k) := by
   have hc : Convex ℝ (cubeX k) := convex_convexHull ℝ _
   have m : ∀ v ∈ ({O, A, B, X, F, Y} : Set Space), v ∈ cubeX k := fun v hv => subset_convexHull ℝ _ hv
   have hsub : convexHull ℝ {O, X, B, F} ∪ convexHull ℝ {O, B, A, F} ∪ convexHull ℝ {O, A, Y, F} ⊆ cubeX k :=
-    union_subset (union_subset (tet_sub hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp)))
-      (tet_sub hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))))
-      (tet_sub hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp)))
+    union_subset (union_subset (tet_sub_cube hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp)))
+      (tet_sub_cube hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))))
+      (tet_sub_cube hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp)))
   have nxy : (!₂[1, -1, 0] : Space) ≠ 0 := by intro h; have := congrArg (fun z : Space => z 0) h; simp at this
   have nxz : (!₂[1, 0, -1] : Space) ≠ 0 := by intro h; have := congrArg (fun z : Space => z 0) h; simp at this
   have n12 : volume (convexHull ℝ {O, B, A, F} ∩ convexHull ℝ {O, X, B, F}) = 0 := by

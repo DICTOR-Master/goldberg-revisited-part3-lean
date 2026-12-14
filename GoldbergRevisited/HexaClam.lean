@@ -2,13 +2,14 @@ module
 
 public import GoldbergRevisited.HexaXVI
 public import GoldbergRevisited.HexaWedge
+public import GoldbergRevisited.Hepta7XXVII  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
 /-!
 # Halves by an involution; Goldberg's 6-XVII (half of the clam): every member fills space
 
-* `fillsSpace_half`: if `Q` fills space, an isometric involution `σ` maps `Q` to itself and reverses a linear
+* `fillsSpace_half_pair`: if `Q` fills space, an isometric involution `σ` maps `Q` to itself and reverses a linear
   functional `f` about the level `c`, and the piece `P ⊆ Q` is exactly the part `f ≤ c` of `Q` (it lies in that half,
   and contains it: the clipping lemma), then `P` fills space (the two halves `P`, `σ P` fill `Q`; Part I's split
   lemma). This is Part I's 5-XI argument, as a lemma.
@@ -25,7 +26,7 @@ namespace GoldbergRevisited
 open Set
 
 /-- **a half cut off by a reversing involution fills space** -/
-theorem fillsSpace_half {Q P : Set Space} (hQ : FillsSpace Q) (hPc : IsCompact P) (hPv : Convex ℝ P)
+theorem fillsSpace_half_pair {Q P : Set Space} (hQ : FillsSpace Q) (hPc : IsCompact P) (hPv : Convex ℝ P)
     (σ : Space ≃ᵃⁱ[ℝ] Space) {N : Space} (hN : N ≠ 0) (c : ℝ) (hPQ : P ⊆ Q) (hσQ : σ '' Q = Q)
     (hσσ : ∀ z, σ (σ z) = z) (hfσ : ∀ z, inner ℝ N (σ z) = 2 * c - inner ℝ N z)
     (hPf : ∀ z ∈ P, inner ℝ N z ≤ c) (hclip : Q ∩ {z | inner ℝ N z ≤ c} ⊆ P) : FillsSpace P := by
@@ -74,7 +75,7 @@ theorem goldberg6XVII_fillsSpace {t : ℝ} (ht : 0 < t) : FillsSpace (goldberg6X
     rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp
   have pm : ∀ v ∈ ({L₂, O, Pp, c₂, Qq, A} : Set Space), v ∈ goldberg6XVII t := fun v hv =>
     subset_convexHull ℝ _ hv
-  refine fillsSpace_half goldberg6XVI_fillsSpace (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
+  refine fillsSpace_half_pair goldberg6XVI_fillsSpace (by rw [hP]; exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ))
     hPv σ (N := N) (by intro h; have := congrArg (fun z : Space => z 0) h; simp [N] at this) 0 ?_ ?_ ?_ ?_ ?_ ?_
   · -- the piece lies in the clam
     rw [hP]

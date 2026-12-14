@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.Hepta7XXII  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -60,7 +61,27 @@ def t21Cert : Cert where
   normals := t21Normals
   tets := [(0, 3, 1, 5), (0, 3, 5, 8), (0, 6, 4, 7), (0, 6, 7, 9), (0, 8, 5, 6), (0, 8, 6, 9), (0, 9, 7, 2), (0, 9, 2, 3), (0, 9, 3, 8)]
 
-theorem t21Cert_check : t21Cert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem t21Cert_base : (t21Cert.orthoOK && t21Cert.normalsOK && t21Cert.detOK && t21Cert.tetsIdxOK && t21Cert.tetSepOK && t21Cert.volOK) = true := by decide +kernel
+theorem t21Cert_reach0 : (t21Cert.allCorners.all fun u => t21Cert.allCorners.all fun w => decide (dotQ (t21Cert.dual 0) u - dotQ (t21Cert.dual 0) w < ((t21Cert.reach : ℚ) + 1) * t21Cert.delta)) = true := by decide +kernel
+theorem t21Cert_reach1 : (t21Cert.allCorners.all fun u => t21Cert.allCorners.all fun w => decide (dotQ (t21Cert.dual 1) u - dotQ (t21Cert.dual 1) w < ((t21Cert.reach : ℚ) + 1) * t21Cert.delta)) = true := by decide +kernel
+theorem t21Cert_reach2 : (t21Cert.allCorners.all fun u => t21Cert.allCorners.all fun w => decide (dotQ (t21Cert.dual 2) u - dotQ (t21Cert.dual 2) w < ((t21Cert.reach : ℚ) + 1) * t21Cert.delta)) = true := by decide +kernel
+theorem t21Cert_row0 : t21Cert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row1 : t21Cert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row2 : t21Cert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row3 : t21Cert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row4 : t21Cert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row5 : t21Cert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row6 : t21Cert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row7 : t21Cert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row8 : t21Cert.sepRow ⟨8, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row9 : t21Cert.sepRow ⟨9, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row10 : t21Cert.sepRow ⟨10, by decide⟩ = true := by decide +kernel
+theorem t21Cert_row11 : t21Cert.sepRow ⟨11, by decide⟩ = true := by decide +kernel
+theorem t21Cert_check : t21Cert.check = true :=
+  Cert.check_of_parts t21Cert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [t21Cert_reach0, t21Cert_reach1, t21Cert_reach2])
+    (fun i => by fin_cases i; exacts [t21Cert_row0, t21Cert_row1, t21Cert_row2, t21Cert_row3, t21Cert_row4, t21Cert_row5, t21Cert_row6, t21Cert_row7, t21Cert_row8, t21Cert_row9, t21Cert_row10, t21Cert_row11])
 
 /-- **Goldberg's 7-XXI**: the part of the truncated octahedron in the cone `x ≥ y`, `x ≥ z`, `y + z ≥ 0` (its corners) -/
 def goldberg7XXI : Set Space :=
@@ -103,7 +124,23 @@ def t22Cert : Cert where
   normals := t22Normals
   tets := [(0, 2, 1, 3), (0, 5, 4, 6), (0, 5, 6, 7), (0, 6, 4, 2), (0, 6, 2, 3), (0, 7, 6, 3), (0, 7, 3, 8)]
 
-theorem t22Cert_check : t22Cert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem t22Cert_base : (t22Cert.orthoOK && t22Cert.normalsOK && t22Cert.detOK && t22Cert.tetsIdxOK && t22Cert.tetSepOK && t22Cert.volOK) = true := by decide +kernel
+theorem t22Cert_reach0 : (t22Cert.allCorners.all fun u => t22Cert.allCorners.all fun w => decide (dotQ (t22Cert.dual 0) u - dotQ (t22Cert.dual 0) w < ((t22Cert.reach : ℚ) + 1) * t22Cert.delta)) = true := by decide +kernel
+theorem t22Cert_reach1 : (t22Cert.allCorners.all fun u => t22Cert.allCorners.all fun w => decide (dotQ (t22Cert.dual 1) u - dotQ (t22Cert.dual 1) w < ((t22Cert.reach : ℚ) + 1) * t22Cert.delta)) = true := by decide +kernel
+theorem t22Cert_reach2 : (t22Cert.allCorners.all fun u => t22Cert.allCorners.all fun w => decide (dotQ (t22Cert.dual 2) u - dotQ (t22Cert.dual 2) w < ((t22Cert.reach : ℚ) + 1) * t22Cert.delta)) = true := by decide +kernel
+theorem t22Cert_row0 : t22Cert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row1 : t22Cert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row2 : t22Cert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row3 : t22Cert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row4 : t22Cert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row5 : t22Cert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row6 : t22Cert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem t22Cert_row7 : t22Cert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem t22Cert_check : t22Cert.check = true :=
+  Cert.check_of_parts t22Cert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [t22Cert_reach0, t22Cert_reach1, t22Cert_reach2])
+    (fun i => by fin_cases i; exacts [t22Cert_row0, t22Cert_row1, t22Cert_row2, t22Cert_row3, t22Cert_row4, t22Cert_row5, t22Cert_row6, t22Cert_row7])
 
 /-- **Goldberg's 7-XXII-0**: the part of the truncated octahedron in `z ≥ 0` between the half-planes through the
 `z`-axis in the directions `(1, 1/2)` and `(-1/2, 1)` (its corners) -/

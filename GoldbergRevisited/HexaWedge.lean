@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaQuad
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.Hepta7XVIIIT  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaBasic
+public import GoldbergRevisited.Hepta7XVIIIp11  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

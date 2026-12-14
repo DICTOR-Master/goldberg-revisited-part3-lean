@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.Hepta7XXII
+public import GoldbergRevisited.Hepta7XXXII  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -253,7 +254,27 @@ def cp1Cert : Cert where
   normals := cp1Normals
   tets := [(0, 3, 1, 7), (0, 7, 1, 5), (0, 6, 2, 3), (0, 6, 3, 8), (0, 8, 3, 7), (0, 5, 4, 6), (0, 5, 6, 8), (0, 7, 5, 8)]
 
-theorem cp1Cert_check : cp1Cert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem cp1Cert_base : (cp1Cert.orthoOK && cp1Cert.normalsOK && cp1Cert.detOK && cp1Cert.tetsIdxOK && cp1Cert.tetSepOK && cp1Cert.volOK) = true := by decide +kernel
+theorem cp1Cert_reach0 : (cp1Cert.allCorners.all fun u => cp1Cert.allCorners.all fun w => decide (dotQ (cp1Cert.dual 0) u - dotQ (cp1Cert.dual 0) w < ((cp1Cert.reach : ℚ) + 1) * cp1Cert.delta)) = true := by decide +kernel
+theorem cp1Cert_reach1 : (cp1Cert.allCorners.all fun u => cp1Cert.allCorners.all fun w => decide (dotQ (cp1Cert.dual 1) u - dotQ (cp1Cert.dual 1) w < ((cp1Cert.reach : ℚ) + 1) * cp1Cert.delta)) = true := by decide +kernel
+theorem cp1Cert_reach2 : (cp1Cert.allCorners.all fun u => cp1Cert.allCorners.all fun w => decide (dotQ (cp1Cert.dual 2) u - dotQ (cp1Cert.dual 2) w < ((cp1Cert.reach : ℚ) + 1) * cp1Cert.delta)) = true := by decide +kernel
+theorem cp1Cert_row0 : cp1Cert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row1 : cp1Cert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row2 : cp1Cert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row3 : cp1Cert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row4 : cp1Cert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row5 : cp1Cert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row6 : cp1Cert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row7 : cp1Cert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row8 : cp1Cert.sepRow ⟨8, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row9 : cp1Cert.sepRow ⟨9, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row10 : cp1Cert.sepRow ⟨10, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_row11 : cp1Cert.sepRow ⟨11, by decide⟩ = true := by decide +kernel
+theorem cp1Cert_check : cp1Cert.check = true :=
+  Cert.check_of_parts cp1Cert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [cp1Cert_reach0, cp1Cert_reach1, cp1Cert_reach2])
+    (fun i => by fin_cases i; exacts [cp1Cert_row0, cp1Cert_row1, cp1Cert_row2, cp1Cert_row3, cp1Cert_row4, cp1Cert_row5, cp1Cert_row6, cp1Cert_row7, cp1Cert_row8, cp1Cert_row9, cp1Cert_row10, cp1Cert_row11])
 
 /-- the corners of the capped square prism with `L = 1` -/
 def capPrism1Pts : Set Space :=
@@ -510,7 +531,21 @@ def cp4Cert : Cert where
   normals := cp4Normals
   tets := [(0, 3, 1, 7), (0, 7, 1, 5), (0, 6, 2, 3), (0, 6, 3, 8), (0, 8, 3, 7), (0, 5, 4, 6), (0, 5, 6, 8), (0, 7, 5, 8)]
 
-theorem cp4Cert_check : cp4Cert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem cp4Cert_base : (cp4Cert.orthoOK && cp4Cert.normalsOK && cp4Cert.detOK && cp4Cert.tetsIdxOK && cp4Cert.tetSepOK && cp4Cert.volOK) = true := by decide +kernel
+theorem cp4Cert_reach0 : (cp4Cert.allCorners.all fun u => cp4Cert.allCorners.all fun w => decide (dotQ (cp4Cert.dual 0) u - dotQ (cp4Cert.dual 0) w < ((cp4Cert.reach : ℚ) + 1) * cp4Cert.delta)) = true := by decide +kernel
+theorem cp4Cert_reach1 : (cp4Cert.allCorners.all fun u => cp4Cert.allCorners.all fun w => decide (dotQ (cp4Cert.dual 1) u - dotQ (cp4Cert.dual 1) w < ((cp4Cert.reach : ℚ) + 1) * cp4Cert.delta)) = true := by decide +kernel
+theorem cp4Cert_reach2 : (cp4Cert.allCorners.all fun u => cp4Cert.allCorners.all fun w => decide (dotQ (cp4Cert.dual 2) u - dotQ (cp4Cert.dual 2) w < ((cp4Cert.reach : ℚ) + 1) * cp4Cert.delta)) = true := by decide +kernel
+theorem cp4Cert_row0 : cp4Cert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_row1 : cp4Cert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_row2 : cp4Cert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_row3 : cp4Cert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_row4 : cp4Cert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_row5 : cp4Cert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem cp4Cert_check : cp4Cert.check = true :=
+  Cert.check_of_parts cp4Cert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [cp4Cert_reach0, cp4Cert_reach1, cp4Cert_reach2])
+    (fun i => by fin_cases i; exacts [cp4Cert_row0, cp4Cert_row1, cp4Cert_row2, cp4Cert_row3, cp4Cert_row4, cp4Cert_row5])
 
 /-- the corners of the capped square prism with `L = 4` -/
 def capPrism4Pts : Set Space :=

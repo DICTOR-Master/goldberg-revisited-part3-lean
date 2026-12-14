@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.Hepta7I
 public import GoldbergRevisited.HeptaHex
+public import GoldbergRevisited.HeptaStretch  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

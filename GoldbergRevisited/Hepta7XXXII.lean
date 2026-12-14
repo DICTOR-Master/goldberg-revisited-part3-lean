@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.HeptaHalf
 public import GoldbergRevisited.HeptaHex
+public import GoldbergRevisited.Hepta7XXX  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -61,7 +62,27 @@ def hpCert : Cert where
   normals := hpNormals
   tets := [(0, 3, 1, 7), (0, 7, 1, 5), (0, 4, 6, 2), (0, 4, 2, 3), (0, 4, 3, 7), (0, 4, 7, 5)]
 
-theorem hpCert_check : hpCert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem hpCert_base : (hpCert.orthoOK && hpCert.normalsOK && hpCert.detOK && hpCert.tetsIdxOK && hpCert.tetSepOK && hpCert.volOK) = true := by decide +kernel
+theorem hpCert_reach0 : (hpCert.allCorners.all fun u => hpCert.allCorners.all fun w => decide (dotQ (hpCert.dual 0) u - dotQ (hpCert.dual 0) w < ((hpCert.reach : ℚ) + 1) * hpCert.delta)) = true := by decide +kernel
+theorem hpCert_reach1 : (hpCert.allCorners.all fun u => hpCert.allCorners.all fun w => decide (dotQ (hpCert.dual 1) u - dotQ (hpCert.dual 1) w < ((hpCert.reach : ℚ) + 1) * hpCert.delta)) = true := by decide +kernel
+theorem hpCert_reach2 : (hpCert.allCorners.all fun u => hpCert.allCorners.all fun w => decide (dotQ (hpCert.dual 2) u - dotQ (hpCert.dual 2) w < ((hpCert.reach : ℚ) + 1) * hpCert.delta)) = true := by decide +kernel
+theorem hpCert_row0 : hpCert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem hpCert_row1 : hpCert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem hpCert_row2 : hpCert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem hpCert_row3 : hpCert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem hpCert_row4 : hpCert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem hpCert_row5 : hpCert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem hpCert_row6 : hpCert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem hpCert_row7 : hpCert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem hpCert_row8 : hpCert.sepRow ⟨8, by decide⟩ = true := by decide +kernel
+theorem hpCert_row9 : hpCert.sepRow ⟨9, by decide⟩ = true := by decide +kernel
+theorem hpCert_row10 : hpCert.sepRow ⟨10, by decide⟩ = true := by decide +kernel
+theorem hpCert_row11 : hpCert.sepRow ⟨11, by decide⟩ = true := by decide +kernel
+theorem hpCert_check : hpCert.check = true :=
+  Cert.check_of_parts hpCert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [hpCert_reach0, hpCert_reach1, hpCert_reach2])
+    (fun i => by fin_cases i; exacts [hpCert_row0, hpCert_row1, hpCert_row2, hpCert_row3, hpCert_row4, hpCert_row5, hpCert_row6, hpCert_row7, hpCert_row8, hpCert_row9, hpCert_row10, hpCert_row11])
 
 theorem hpCert_circ : ∀ k, (hpCert.mot k).circOK = true := by decide +kernel
 

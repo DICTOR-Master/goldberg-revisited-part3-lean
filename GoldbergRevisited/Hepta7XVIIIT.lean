@@ -4,6 +4,7 @@ public import GoldbergRevisited.Hepta7XVIIIp00
 public import GoldbergRevisited.Hepta7XVIIIp01
 public import GoldbergRevisited.Hepta7XVIIIp10
 public import GoldbergRevisited.Hepta7XVIIIp11
+public import GoldbergRevisited.Hepta7XVIII  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

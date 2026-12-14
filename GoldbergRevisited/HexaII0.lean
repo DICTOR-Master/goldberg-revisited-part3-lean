@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HexaBasic
 public import GoldbergRevisited.FamilyII
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.PentaColumns  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HeptaCell
 public import GoldbergRevisited.HexaHexagon
+public import GoldbergRevisited.Hepta7XIIIp54  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

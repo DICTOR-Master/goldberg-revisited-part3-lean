@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyIV
+public import GoldbergRevisited.Penta5VI0  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -71,7 +72,39 @@ def g5viiCert : Cert where
 
 /-- **the certificate checks** (one kernel evaluation; splitting it by `Cert.check_of_rows` into one
 evaluation per placed copy lowers the peak memory but loses the sharing between rows and is slower) -/
-theorem g5viiCert_check : g5viiCert.check = true := by decide +kernel
+-- split check (scripts/split_certs.py)
+theorem g5viiCert_base : (g5viiCert.orthoOK && g5viiCert.normalsOK && g5viiCert.detOK && g5viiCert.tetsIdxOK && g5viiCert.tetSepOK && g5viiCert.volOK) = true := by decide +kernel
+theorem g5viiCert_reach0 : (g5viiCert.allCorners.all fun u => g5viiCert.allCorners.all fun w => decide (dotQ (g5viiCert.dual 0) u - dotQ (g5viiCert.dual 0) w < ((g5viiCert.reach : ℚ) + 1) * g5viiCert.delta)) = true := by decide +kernel
+theorem g5viiCert_reach1 : (g5viiCert.allCorners.all fun u => g5viiCert.allCorners.all fun w => decide (dotQ (g5viiCert.dual 1) u - dotQ (g5viiCert.dual 1) w < ((g5viiCert.reach : ℚ) + 1) * g5viiCert.delta)) = true := by decide +kernel
+theorem g5viiCert_reach2 : (g5viiCert.allCorners.all fun u => g5viiCert.allCorners.all fun w => decide (dotQ (g5viiCert.dual 2) u - dotQ (g5viiCert.dual 2) w < ((g5viiCert.reach : ℚ) + 1) * g5viiCert.delta)) = true := by decide +kernel
+theorem g5viiCert_row0 : g5viiCert.sepRow ⟨0, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row1 : g5viiCert.sepRow ⟨1, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row2 : g5viiCert.sepRow ⟨2, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row3 : g5viiCert.sepRow ⟨3, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row4 : g5viiCert.sepRow ⟨4, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row5 : g5viiCert.sepRow ⟨5, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row6 : g5viiCert.sepRow ⟨6, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row7 : g5viiCert.sepRow ⟨7, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row8 : g5viiCert.sepRow ⟨8, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row9 : g5viiCert.sepRow ⟨9, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row10 : g5viiCert.sepRow ⟨10, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row11 : g5viiCert.sepRow ⟨11, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row12 : g5viiCert.sepRow ⟨12, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row13 : g5viiCert.sepRow ⟨13, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row14 : g5viiCert.sepRow ⟨14, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row15 : g5viiCert.sepRow ⟨15, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row16 : g5viiCert.sepRow ⟨16, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row17 : g5viiCert.sepRow ⟨17, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row18 : g5viiCert.sepRow ⟨18, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row19 : g5viiCert.sepRow ⟨19, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row20 : g5viiCert.sepRow ⟨20, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row21 : g5viiCert.sepRow ⟨21, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row22 : g5viiCert.sepRow ⟨22, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_row23 : g5viiCert.sepRow ⟨23, by decide⟩ = true := by decide +kernel
+theorem g5viiCert_check : g5viiCert.check = true :=
+  Cert.check_of_parts g5viiCert_base
+    (Cert.reachOK_of fun r => by fin_cases r; exacts [g5viiCert_reach0, g5viiCert_reach1, g5viiCert_reach2])
+    (fun i => by fin_cases i; exacts [g5viiCert_row0, g5viiCert_row1, g5viiCert_row2, g5viiCert_row3, g5viiCert_row4, g5viiCert_row5, g5viiCert_row6, g5viiCert_row7, g5viiCert_row8, g5viiCert_row9, g5viiCert_row10, g5viiCert_row11, g5viiCert_row12, g5viiCert_row13, g5viiCert_row14, g5viiCert_row15, g5viiCert_row16, g5viiCert_row17, g5viiCert_row18, g5viiCert_row19, g5viiCert_row20, g5viiCert_row21, g5viiCert_row22, g5viiCert_row23])
 
 /-! ## Negative control -/
 

@@ -1,6 +1,7 @@
 module
 
 public import GoldbergRevisited.PrismVolume
+public import GoldbergRevisited.PoincareCover  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

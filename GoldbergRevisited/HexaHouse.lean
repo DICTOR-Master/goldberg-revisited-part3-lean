@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.HexaHexagon
 public import GoldbergRevisited.HexaPrisms
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.HexaLattice  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

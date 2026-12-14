@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.HexaCube
 public import GoldbergRevisited.Statement
+public import GoldbergRevisited.HexaII0  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
@@ -265,7 +266,7 @@ theorem T_sub (i : Fin 6) : T i ⊆ goldberg6XII := by
   have hc : Convex ℝ goldberg6XII := convex_convexHull ℝ _
   have m : ∀ v ∈ ({!₂[0, 0, 0], !₂[0, 1, 2], !₂[0, 0, 2], !₂[1, 1, 1], !₂[-1, 1, 1], !₂[1 / 2, 1 / 2, 2],
       !₂[-1 / 2, 1 / 2, 2], !₂[0, 3 / 2, 3 / 2]} : Set Space), v ∈ goldberg6XII := fun v hv => subset_convexHull ℝ _ hv
-  fin_cases i <;> exact tet_sub hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))
+  fin_cases i <;> exact tet_sub_cube hc (m _ (by simp)) (m _ (by simp)) (m _ (by simp)) (m _ (by simp))
 
 theorem T_vol (i : Fin 6) : ENNReal.ofReal (tv i) ≤ volume (T i) := by
   fin_cases i <;> (refine le_trans (le_of_eq ?_) (volume_tet_ge _ _ _ _); congr 1; simp [tv, rdet]; norm_num)
