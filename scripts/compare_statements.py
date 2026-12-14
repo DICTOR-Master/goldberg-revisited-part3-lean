@@ -4,6 +4,7 @@
 # Part III copies in namespace Heptahedra), verbatim, in ONE module: Lean names auxiliary proof terms after the first
 # definition of a module that needs one and reuses them, so a block split across modules gives different constants. Definitions of the Parts I-II block must not be defined again elsewhere;
 # no other library file may open the namespace Heptahedra. The comparator (scripts/verify-comparator.sh) is the final judge.
+# Code lines are compared verbatim; blank lines and comments are not code (Challenge.lean is kept under 1,000 lines).
 # Usage: python3 compare_statements.py <Challenge.lean> <Solution.lean> <dir containing GoldbergRevisited/>
 import re, sys, os
 ch, so, root = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -23,8 +24,16 @@ stmt = open(os.path.join(lib, 'Statement.lean')).read()
 full = stmt[stmt.index('namespace GoldbergRevisited'):stmt.index('-- END DEFINITIONS') + len('-- END DEFINITIONS')]
 sblock = full[:full.index('namespace Heptahedra')].rstrip(); hblock = full[full.index('namespace Heptahedra'):]
 cblock = C[C.index('namespace GoldbergRevisited'):C.index('-- END DEFINITIONS') + len('-- END DEFINITIONS')]
-if cblock != full:
-    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT THE DEFINITIONS BLOCK OF Statement.lean, verbatim')
+def code(t):                                                   # code lines only: Challenge.lean carries no blank lines or comments
+    out, depth = [], 0                                         # (Palomar's 1,000-line Challenge cap); code is compared byte for byte
+    for l in t.split('\n'):
+        s = l.strip()
+        if depth or s.startswith('/-'):
+            depth = max(0, depth + s.count('/-') - s.count('-/')); continue
+        if s and not (s.startswith('--') and s != '-- END DEFINITIONS'): out.append(l)
+    return out
+if code(cblock) != code(full):
+    bad += 1; print('DEFINITIONS BLOCK OF Challenge.lean IS NOT THE DEFINITIONS BLOCK OF Statement.lean, verbatim (code lines)')
 d1 = defs(sblock)
 for f in sorted(os.listdir(lib)):
     if not f.endswith('.lean') or f == 'Statement.lean':
