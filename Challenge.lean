@@ -14,7 +14,7 @@ fifty-six symbols in thirty-five classes, 7-I to 7-XXXV. Each piece is the conve
 parent solid cut off by planes, rebuilt from Goldberg's constructions, each family with its free parameters
 (definitions in the namespace `GoldbergRevisited.Heptahedra` below). The pentagonal prisms 7-I to 7-IX are stated for
 right prisms over every convex pentagon of the type in a normal form (7-I also inclined, 7-II also inclined along or
-across the glide axis of its tiling, types 3 and 4 also in every position and size); the forms with suffix -0, -1, -2
+across the glide axis of its tiling, types 3 and 4 also turned and scaled in the plane about a corner; 7-II-s over every symmetric type-2 base); the forms with suffix -0, -1, -2
 and -s-0 are members of the family theorems. 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
 construction for them). The definitions block begins with the Part I and Part II definitions, unchanged, because the
 Part III statements use `Space`, `FillsSpace` and helpers from them.
@@ -816,6 +816,8 @@ theorem goldberg7Is_fillsSpace {a p q r dx L : ℝ} (ha : 0 < a) (hap : a < p) (
 theorem goldberg7II_fillsSpace {a2 b1 b2 l H : ℝ} (hl0 : 0 < l) (hl1 : l < 1) (hH : 0 < H) (hc : ConvexPos5 (t2A a2 b1 b2 l) (t2B a2 b1 b2 l) (t2C a2 b1 b2 l) (t2D a2 b1 b2 l) (t2E a2 b1 b2 l)) : FillsSpace (goldberg7II a2 b1 b2 l H) := by
   sorry
 theorem goldberg7IIs_fillsSpace {H : ℝ} (hH : 0 < H) (k : ℝ) : FillsSpace (goldberg7IIs H k) := by
+  sorry
+theorem goldberg7IIs_symmetric {a2 b1 b2 l H c s o1 o2 n0 n1 n2 d : ℝ} (hl0 : 0 < l) (hl1 : l < 1) (hH : 0 < H) (hc : ConvexPos5 (t2A a2 b1 b2 l) (t2B a2 b1 b2 l) (t2C a2 b1 b2 l) (t2D a2 b1 b2 l) (t2E a2 b1 b2 l)) (hcs : c ^ 2 + s ^ 2 = 1) (ho1 : (c + 1) * o1 + s * o2 = 0) (ho2 : s * o1 + (1 - c) * o2 = 0) (hρ : ∀ p ∈ t2S a2 b1 b2 l, (c * p.1 + s * p.2 + o1, s * p.1 - c * p.2 + o2) ∈ t2S a2 b1 b2 l) (hn : ¬ (n0 = 0 ∧ n1 = 0 ∧ n2 = 0)) (hm0 : c * n0 + s * n1 = -n0) (hm1 : s * n0 - c * n1 = -n1) (hd : 2 * d = n0 * o1 + n1 * o2 + n2 * H) : FillsSpace (goldberg7II a2 b1 b2 l H ∩ {z | inner ℝ (!₂[n0, n1, n2] : Space) z ≤ d}) := by
   sorry
 theorem goldberg7IIi_along {a2 b1 b2 l H : ℝ} (hl0 : 0 < l) (hl1 : l < 1) (hH : 0 < H) (hc : ConvexPos5 (t2A a2 b1 b2 l) (t2B a2 b1 b2 l) (t2C a2 b1 b2 l) (t2D a2 b1 b2 l) (t2E a2 b1 b2 l)) (κ : ℝ) : FillsSpace (goldberg7IIi a2 b1 b2 l H κ 0) := by
   sorry

@@ -124,7 +124,7 @@ status:
   scope: >-
     Formalised: FillsSpace for every class of Goldberg's 1978 table of
     heptahedra, for every value of its parameters in the stated ranges
-    (goldberg7I_fillsSpace, goldberg7Is_fillsSpace, goldberg7II_fillsSpace, goldberg7IIs_fillsSpace, goldberg7IIi_along, goldberg7IIi_across, goldberg7III_fillsSpace, t3C_fillsSpace, goldberg7IIIs_fillsSpace, goldberg7IV_fillsSpace, t4C_fillsSpace, goldberg7IVs_fillsSpace, goldberg7V_fillsSpace, goldberg7VI_fillsSpace, goldberg7VII_fillsSpace, goldberg7VIII_fillsSpace, goldberg7IX_fillsSpace, goldberg7IXs_fillsSpace, goldberg7X_fillsSpace, goldberg7X0_fillsSpace, goldberg7XI_fillsSpace, goldberg7XII_fillsSpace, goldberg7XIII_fillsSpace, goldberg7XIII0_fillsSpace, goldberg7XIV_fillsSpace, goldberg7XIV0_fillsSpace, goldberg7XV_fillsSpace, goldberg7XVI_fillsSpace, goldberg7XVII_fillsSpace, goldberg7XVIII_fillsSpace, goldberg7XVIII0_fillsSpace, goldberg7XIX_fillsSpace, goldberg7XX_fillsSpace, goldberg7XXI_fillsSpace, goldberg7XXII_fillsSpace, goldberg7XXII0_fillsSpace, goldberg7XXIII_fillsSpace, goldberg7XXIV_fillsSpace, goldberg7XXV_fillsSpace, goldberg7XXVI_fillsSpace, goldberg7XXVII_fillsSpace, goldberg7XXVII1_fillsSpace, goldberg7XXVIII_fillsSpace, goldberg7XXVIII1_fillsSpace, goldberg7XXIX_fillsSpace, goldberg7XXIX1_fillsSpace, goldberg7XXX_fillsSpace, goldberg7XXXI_fillsSpace, goldberg7XXXII_fillsSpace, goldberg7XXXIII_fillsSpace, goldberg7XXXIV_fillsSpace, goldberg7XXXIV1_fillsSpace, goldberg7XXXIV2_fillsSpace, goldberg7XXXV_fillsSpace; namespace GoldbergRevisited.Heptahedra). The pentagonal prisms
+    (goldberg7I_fillsSpace, goldberg7Is_fillsSpace, goldberg7II_fillsSpace, goldberg7IIs_fillsSpace, goldberg7IIs_symmetric, goldberg7IIi_along, goldberg7IIi_across, goldberg7III_fillsSpace, t3C_fillsSpace, goldberg7IIIs_fillsSpace, goldberg7IV_fillsSpace, t4C_fillsSpace, goldberg7IVs_fillsSpace, goldberg7V_fillsSpace, goldberg7VI_fillsSpace, goldberg7VII_fillsSpace, goldberg7VIII_fillsSpace, goldberg7IX_fillsSpace, goldberg7IXs_fillsSpace, goldberg7X_fillsSpace, goldberg7X0_fillsSpace, goldberg7XI_fillsSpace, goldberg7XII_fillsSpace, goldberg7XIII_fillsSpace, goldberg7XIII0_fillsSpace, goldberg7XIV_fillsSpace, goldberg7XIV0_fillsSpace, goldberg7XV_fillsSpace, goldberg7XVI_fillsSpace, goldberg7XVII_fillsSpace, goldberg7XVIII_fillsSpace, goldberg7XVIII0_fillsSpace, goldberg7XIX_fillsSpace, goldberg7XX_fillsSpace, goldberg7XXI_fillsSpace, goldberg7XXII_fillsSpace, goldberg7XXII0_fillsSpace, goldberg7XXIII_fillsSpace, goldberg7XXIV_fillsSpace, goldberg7XXV_fillsSpace, goldberg7XXVI_fillsSpace, goldberg7XXVII_fillsSpace, goldberg7XXVII1_fillsSpace, goldberg7XXVIII_fillsSpace, goldberg7XXVIII1_fillsSpace, goldberg7XXIX_fillsSpace, goldberg7XXIX1_fillsSpace, goldberg7XXX_fillsSpace, goldberg7XXXI_fillsSpace, goldberg7XXXII_fillsSpace, goldberg7XXXIII_fillsSpace, goldberg7XXXIV_fillsSpace, goldberg7XXXIV1_fillsSpace, goldberg7XXXIV2_fillsSpace, goldberg7XXXV_fillsSpace; namespace GoldbergRevisited.Heptahedra). The pentagonal prisms
     7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II
     leaning along or across its glide axis. Not formalised: the other
     inclined prisms (open); the check of Goldberg's table and text; Dehn
@@ -169,14 +169,18 @@ fidelity:
     and 6 to 9 are stated in the normal forms of Section 4 of the paper,
     under the convexity of the pentagon (shown satisfiable, among the
     compared theorems, by t2_member, t6_member, t7_member, t8_member and
-    t9_member; the exact convex ranges are not formalised); types 3 and 4 are carried to every position and size by
-    rotation-dilation (t3C_fillsSpace, t4C_fillsSpace). (3) 7-X-0, 7-XV and
+    t9_member; the exact convex ranges are not formalised); types 3 and 4 are also stated with the base turned and scaled in its
+    plane about its corner at the origin, bases horizontal (t3C_fillsSpace,
+    t4C_fillsSpace). (3) 7-X-0, 7-XV and
     7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
     of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
     form (7-II-s, 7-III-s, 7-IX-s, 7-XII, 7-XV, 7-XX). (5) FillsSpace allows
     any isometries, reflections included. (6) Members are covered up to
-    similarity; invariance under position and size is formalised for types
-    3 and 4 only (7-V in normal position, A = 0, AB = AE = 1). (7) Several
+    similarity: for types 3 and 4 the theorems add every planar rotation and
+    positive scaling of the base; every other placement is an isometric
+    image, and an isometric image of a space-filler fills space by the
+    conjugated tiling (not a separate theorem); the other prisms are stated
+    in their normal forms (7-V in normal position, A = 0, AB = AE = 1). (7) Several
     theorems hold on a larger set than the heptahedral members (all slopes
     and cuts, closed ranges); the extra members are other convex solids.
     goldberg7XIII0, goldberg7XIV0, goldberg7XVIII0 and goldberg7XXII0 are
@@ -216,7 +220,12 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-II-s, and 7-II-s-0 at the slopes through two corners."
+      note: "7-II-s and 7-II-s-0 on one symmetric member (a2 = 3/8, b1 = -1/4, b2 = 5/8, l = 1/2), every slope k."
+    - source: "#135 Theorem 1, 7-II-s and 7-II-s-0, every symmetric base"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7IIs_symmetric"
+      module: "Challenge"
+      status: "proved"
+      note: "7-II-s and 7-II-s-0: every half of the right prism over every strictly convex symmetric type-2 pentagon of the normal form (hρ: a reflection p ↦ M p + o, M = [[c, s], [s, −c]], maps its corners to its corners), cut by every plane through the prism's 2-fold axis (hm0, hm1, hd)."
     - source: "#135 Theorem 1, inclined 7-II"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIi_along"
       module: "Challenge"
@@ -232,11 +241,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "7-III in normal position."
-    - source: "#135 Theorem 1, 7-III in every position and size"
+    - source: "#135 Theorem 1, 7-III with the base turned and scaled"
       lean: "GoldbergRevisited.Heptahedra.t3C_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-III in every position and size (rotation-dilation)."
+      note: "7-III with its base turned and scaled about its corner at the origin (the base corners multiplied, as complex numbers, by c₁ + i c₂ ≠ 0: a planar rotation and a positive scaling), bases in the horizontal planes z = 0 and z = h; other placements are isometric images."
     - source: "#135 Theorem 1, 7-III-s"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIIs_fillsSpace"
       module: "Challenge"
@@ -247,11 +256,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "7-IV in normal position."
-    - source: "#135 Theorem 1, 7-IV in every position and size"
+    - source: "#135 Theorem 1, 7-IV with the base turned and scaled"
       lean: "GoldbergRevisited.Heptahedra.t4C_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-IV in every position and size (rotation-dilation)."
+      note: "7-IV with its base turned and scaled about its corner at the origin (the base corners multiplied, as complex numbers, by c₁ + i c₂ ≠ 0: a planar rotation and a positive scaling), bases in the horizontal planes z = 0 and z = h; other placements are isometric images."
     - source: "#135 Theorem 1, 7-IV-s"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IVs_fillsSpace"
       module: "Challenge"
@@ -291,7 +300,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7X_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-X (m w > L/2); for 0 < m w < L/2 the half is 7-I-s on the house pentagon."
+      note: "7-X: the prism of height L over the house pentagon (corners (±w, 0), (±w, b), (0, b + c)), upper base shifted by dx along x, cut by the plane z − m x = L/2 − m dx/2 through its centre. For m > 0 the plane meets the lower and upper bases on the lines at x = −δ and x = +δ from their axes (x = 0 and x = dx), δ = L/(2m) − dx/2. Unshifted (dx = 0): δ = L/(2m), and the half is 7-X exactly when m w > L/2; for 0 < m w < L/2 the plane meets only the side walls and the half is 7-I-s on the house pentagon. Shifted: 7-X exactly when 0 < |δ| < w; at δ = 0 (dx = L/m) both lines pass through the ridge corner, the cut takes a quadrilateral half of each base and the half has six faces; for |δ| > w it is 7-I-s. m < 0 gives the mirror images. The theorem holds for every m and dx."
     - source: "#135 Theorem 1, 7-X-0"
       lean: "GoldbergRevisited.Heptahedra.goldberg7X0_fillsSpace"
       module: "Challenge"
