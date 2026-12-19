@@ -20,7 +20,7 @@ project:
     pentagons of types 2 and 6 to 9, whose tilings are not tile-transitive
     and in two cases not edge-to-edge, a covering argument from local charts
     at the corners and sides of finitely many pentagons; James's tiling of his
-    pentagon made exact in one parameter over the whole family. The
+    pentagon made exact in one parameter w, for √5 − 2 < w < (√5 − 1)/2 with the pentagon convex. The
     definitions and library of DICTO's Part I entry (PALOMAR-2026-12-06-000062)
     and Part II entry (PALOMAR-2026-12-12-000015 v1) are carried
     over unchanged. This formalises Theorem 1 of DICTO's paper #135.
@@ -119,6 +119,12 @@ related_formalizations:
       paper #129), registered on Palomar. This entry extends it with the
       Part II and Part III definitions and library, carried in the same
       definitions block.
+  - id: "PALOMAR-2026-12-12-000015"
+    relationship: "other"
+    note: >-
+      DICTO's Part II entry (goldberg-revisited-part2-lean, Goldberg's
+      hexahedra, paper #134), registered on Palomar as v1. This entry reuses its definitions and library, carried in the
+      same definitions block.
 
 status:
   scope: >-
@@ -290,7 +296,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IX_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family."
+      note: "7-IX, prisms over James's pentagon, w = tan(D/4), for every w with w² + 4w − 1 > 0 and 1 − w − w² > 0, that is √5 − 2 < w < (√5 − 1)/2, and the pentagon convex (hw1, hw2, hc)."
     - source: "#135 Theorem 1, 7-IX-s"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IXs_fillsSpace"
       module: "Challenge"

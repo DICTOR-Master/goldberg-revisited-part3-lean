@@ -14,7 +14,7 @@ inclined; inclined 7-II leaning along or across the glide axis of its tiling), u
 space of Parts I and II (compact convex body with non-empty interior, countably many isometric copies, cover, pairwise
 disjoint interiors, locally finite). The prisms over the pentagons of types 2 and 6 to 9, whose tilings are not
 tile-transitive and in two cases not edge-to-edge, are proved by a covering argument from local charts; James's tiling of
-his pentagon (7-IX) is made exact in one parameter over the whole family. We found no earlier machine-checked proof that
+his pentagon (7-IX) is made exact in one parameter w, for √5 − 2 < w < (√5 − 1)/2 with the pentagon convex. We found no earlier machine-checked proof that
 Goldberg's heptahedra fill space (sources in the paper, Section 7). Question answered: does every heptahedron of
 Goldberg's table fill space, for every member of its family? Yes, with the prisms as stated above.
 
@@ -54,7 +54,7 @@ planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged
 | `goldberg7VI_fillsSpace` | 7-VI (normal form, Section 4) |
 | `goldberg7VII_fillsSpace` | 7-VII (normal form, Section 4) |
 | `goldberg7VIII_fillsSpace` | 7-VIII (normal form, Section 4) |
-| `goldberg7IX_fillsSpace` | 7-IX, prisms over James's pentagon, w = tan(D/4) over the whole family (pentagon convex) |
+| `goldberg7IX_fillsSpace` | 7-IX, prisms over James's pentagon, w = tan(D/4), for every w with w² + 4w − 1 > 0 and 1 − w − w² > 0, that is √5 − 2 < w < (√5 − 1)/2, and the pentagon convex (hw1, hw2, hc) |
 | `goldberg7IXs_fillsSpace` | 7-IX-s, and 7-IX-s-0 at m = ±H/2, ±H |
 | `goldberg7X_fillsSpace` | 7-X: the prism of height L over the house pentagon (corners (±w, 0), (±w, b), (0, b + c)), upper base shifted by dx along x, cut by the plane z − m x = L/2 − m dx/2 through its centre. For m > 0 the plane meets the lower and upper bases on the lines at x = −δ and x = +δ from their axes (x = 0 and x = dx), δ = L/(2m) − dx/2. Unshifted (dx = 0): δ = L/(2m), and the half is 7-X exactly when m w > L/2; for 0 < m w < L/2 the plane meets only the side walls and the half is 7-I-s on the house pentagon. Shifted: 7-X exactly when 0 < |δ| < w; at δ = 0 (dx = L/m) both lines pass through the ridge corner, the cut takes a quadrilateral half of each base and the half has six faces; for |δ| > w it is 7-I-s. m < 0 gives the mirror images. The theorem holds for every m and dx |
 | `goldberg7X0_fillsSpace` | 7-X-0 (our reconstruction) |
@@ -95,8 +95,9 @@ planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged
 
 The five extra theorems: `t3C_fillsSpace` and `t4C_fillsSpace` turn and scale the bases of 7-III and 7-IV in their plane
 about the corner at the origin (any other placement is an isometric image, and an isometric image of a space-filler
-fills space, by the same tiling conjugated; this step is not a separate theorem); `goldberg7IIs_symmetric` covers every
-symmetric type-2 base for 7-II-s and 7-II-s-0; `goldberg7IIi_along` and `goldberg7IIi_across` prove the two inclined
+fills space, by the same tiling conjugated; this step is not a separate theorem); `goldberg7IIs_symmetric` extends the fixed symmetric
+member of `goldberg7IIs_fillsSpace` to every strictly convex symmetric base of the type-2 normal form (0 < l < 1, a reflection
+mapping its corners to its corners) for 7-II-s and 7-II-s-0; `goldberg7IIi_along` and `goldberg7IIi_across` prove the two inclined
 7-II cases.
 
 **The pentagons of types 6, 7 and 8** (`t6A … t6E`, `t7A … t7E`, `t8A … t8E`). Each family is a rational
