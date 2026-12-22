@@ -10,6 +10,8 @@ public import GoldbergRevisited.Hepta7IIIC
 public import GoldbergRevisited.Hepta7IIIs
 public import GoldbergRevisited.Hepta7IIi
 public import GoldbergRevisited.Hepta7IIs
+public import GoldbergRevisited.Columns
+public import GoldbergRevisited.ConvexRanges
 public import GoldbergRevisited.Hepta7IV
 public import GoldbergRevisited.Hepta7IX
 public import GoldbergRevisited.Hepta7IXs
@@ -63,8 +65,9 @@ fifty-six symbols in thirty-five classes, 7-I to 7-XXXV. Each piece is the conve
 parent solid cut off by planes, rebuilt from Goldberg's constructions, each family with its free parameters
 (definitions in the namespace `GoldbergRevisited.Heptahedra` below). The pentagonal prisms 7-I to 7-IX are stated for
 right prisms over every convex pentagon of the type in a normal form (7-I also inclined, 7-II also inclined along or
-across the glide axis of its tiling, types 3 and 4 also in every position and size); the forms with suffix -0, -1, -2
-and -s-0 are members of the family theorems. 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
+across the glide axis of its tiling, types 3 and 4 also turned and scaled in the plane about a corner; 7-II-s over every symmetric type-2 base); the forms with suffix -0, -1, -2
+and -s-0 are members of the family theorems or have their own. Version 2 adds Proposition 3 (columns, every convex
+polygon) and the exact convex ranges of the normal forms of types 2 and 6 to 9 (`t2_convex_iff` ... `t9_convex`). 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
 construction for them). The definitions block begins with the Part I and Part II definitions, unchanged, because the
 Part III statements use `Space`, `FillsSpace` and helpers from them.
 -/
@@ -254,6 +257,27 @@ theorem t8_member : ConvexPos5 (t8A (1/2)) (t8B (1/2)) (t8C (1/2)) (t8D (1/2)) (
 
 theorem t9_member : ConvexPos5 (t9P0A (1/3)) (t9P0B (1/3)) (t9P0C (1/3)) (t9P0D (1/3)) (t9P0E (1/3)) := by
   apply _root_.GoldbergRevisited.t9_member
+
+theorem columns_fillsSpace {S : Set (ℝ × ℝ)} (hS : S.Finite) {e₁ e₂ h : ℝ} (hh : 0 < h) (ht : TilesPlane (squeeze e₁ e₂ h '' convexHull ℝ S)) : FillsSpace (inclPrism S e₁ e₂ h) := by
+  exact _root_.GoldbergRevisited.columns_fillsSpace hS hh ht
+
+theorem t2_convex_iff (a2 b1 b2 l : ℝ) : ConvexPos5 (t2A a2 b1 b2 l) (t2B a2 b1 b2 l) (t2C a2 b1 b2 l) (t2D a2 b1 b2 l) (t2E a2 b1 b2 l) ↔ 0 < l ∧ l < 1 ∧ a2 < b2 ∧ 0 < (1 - l) * (a2 - b2 * (1 + 2 * b1)) + l * (b2 - a2 * (1 + 2 * b1)) ∧ 0 < (1 - l) * (a2 + b2 * (3 + 2 * b1)) + l * (a2 * (5 + 2 * b1) - b2) := by
+  exact _root_.GoldbergRevisited.t2_convex_iff a2 b1 b2 l
+
+theorem t6_convex_iff (t : ℝ) : ConvexPos5 (t6A t) (t6B t) (t6C t) (t6D t) (t6E t) ↔ 2 - Real.sqrt 3 < t ∧ t < 1 := by
+  exact _root_.GoldbergRevisited.t6_convex_iff t
+
+theorem t7_convex_iff (t : ℝ) : ConvexPos5 (t7A t) (t7B t) (t7C t) (t7D t) (t7E t) ↔ 0 < t ∧ t < Real.sqrt (Real.sqrt 5 - 2) := by
+  exact _root_.GoldbergRevisited.t7_convex_iff t
+
+theorem t8_convex_iff (t : ℝ) : ConvexPos5 (t8A t) (t8B t) (t8C t) (t8D t) (t8E t) ↔ 0 < t ∧ t < 1 := by
+  exact _root_.GoldbergRevisited.t8_convex_iff t
+
+theorem t9_convex_iff (w : ℝ) : ConvexPos5 (t9P0A w) (t9P0B w) (t9P0C w) (t9P0D w) (t9P0E w) ↔ 0 < (w ^ 2 + 4 * w - 1) * (1 - w - w ^ 2) := by
+  exact _root_.GoldbergRevisited.t9_convex_iff w
+
+theorem t9_convex {w : ℝ} (h1 : Real.sqrt 5 - 2 < w) (h2 : w < (Real.sqrt 5 - 1) / 2) : ConvexPos5 (t9P0A w) (t9P0B w) (t9P0C w) (t9P0D w) (t9P0E w) := by
+  exact _root_.GoldbergRevisited.t9_convex h1 h2
 
 end Heptahedra
 

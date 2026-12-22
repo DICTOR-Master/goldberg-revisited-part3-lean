@@ -3,7 +3,7 @@ module
 public import GoldbergRevisited.Transfer
 public import GoldbergRevisited.Statement
 public import GoldbergRevisited.CubePyramid
-public import GoldbergRevisited.Volume  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.Split  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

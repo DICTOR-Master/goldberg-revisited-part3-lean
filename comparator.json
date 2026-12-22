@@ -61,7 +61,14 @@
     "GoldbergRevisited.Heptahedra.t6_member",
     "GoldbergRevisited.Heptahedra.t7_member",
     "GoldbergRevisited.Heptahedra.t8_member",
-    "GoldbergRevisited.Heptahedra.t9_member"
+    "GoldbergRevisited.Heptahedra.t9_member",
+    "GoldbergRevisited.Heptahedra.columns_fillsSpace",
+    "GoldbergRevisited.Heptahedra.t2_convex_iff",
+    "GoldbergRevisited.Heptahedra.t6_convex_iff",
+    "GoldbergRevisited.Heptahedra.t7_convex_iff",
+    "GoldbergRevisited.Heptahedra.t8_convex_iff",
+    "GoldbergRevisited.Heptahedra.t9_convex_iff",
+    "GoldbergRevisited.Heptahedra.t9_convex"
   ],
   "definition_names": [],
   "permitted_axioms": [

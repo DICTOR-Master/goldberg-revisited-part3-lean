@@ -3,7 +3,7 @@ module
 public import GoldbergRevisited.HeptaHex
 public import GoldbergRevisited.PentaCuts
 public import GoldbergRevisited.Volume
-public import GoldbergRevisited.PrismVolume  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.HeptaStretch  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

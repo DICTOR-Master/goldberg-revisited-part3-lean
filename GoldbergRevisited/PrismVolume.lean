@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.PlaneChart
-public import GoldbergRevisited.Hepta7I  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.HexaHouse  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaHouse
-public import GoldbergRevisited.HexaHexagon  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.Hepta7VIII  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

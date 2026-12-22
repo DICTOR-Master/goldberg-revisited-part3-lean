@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.Hepta7II
 public import GoldbergRevisited.PentaCover
-public import GoldbergRevisited.Hepta7Is  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.ColumnsProp5  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

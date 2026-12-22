@@ -1552,6 +1552,47 @@ def goldberg7XXXV : Set Space :=
 
 end
 
+section
+/-- the Euclidean plane -/
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+
+/-- a convex body in the plane: compact, convex, with non-empty interior -/
+def IsConvexBody2 (Q : Set Plane) : Prop :=
+  IsCompact Q ∧ Convex ℝ Q ∧ (interior Q).Nonempty
+
+/-- the copies `g i '' Q` tile the plane (the plane analogue of `IsTiling`) -/
+def IsTiling2 {ι : Type} (Q : Set Plane) (g : ι → Plane ≃ᵃⁱ[ℝ] Plane) : Prop :=
+  IsConvexBody2 Q ∧ Countable ι ∧ (⋃ i, g i '' Q) = univ ∧
+    (Pairwise fun i j => Disjoint (interior (g i '' Q)) (interior (g j '' Q))) ∧
+    ∀ B : Set Plane, Bornology.IsBounded B → {i | (g i '' Q ∩ B).Nonempty}.Finite
+
+/-- **`Q` tiles the plane**: by isometric copies (reflections allowed) -/
+def TilesPlane (Q : Set Plane) : Prop :=
+  ∃ (ι : Type) (g : ι → Plane ≃ᵃⁱ[ℝ] Plane), IsTiling2 Q g
+
+/-- the prism over the polygon with corner set `S` in the plane `z = 0`, with lateral vector `(e₁, e₂, h)` -/
+def inclPrism (S : Set (ℝ × ℝ)) (e₁ e₂ h : ℝ) : Set Space :=
+  convexHull ℝ (liftP 0 '' S ∪ (fun p : ℝ × ℝ => !₂[p.1 + e₁, p.2 + e₂, h]) '' S)
+
+/-- the linear map of the plane with matrix `[[m11, m12], [m21, m22]]` -/
+noncomputable def linP (m11 m12 m21 m22 : ℝ) : ℝ × ℝ →ₗ[ℝ] Plane where
+  toFun p := !₂[m11 * p.1 + m12 * p.2, m21 * p.1 + m22 * p.2]
+  map_add' p q := by ext i; fin_cases i <;> simp <;> ring
+  map_smul' c p := by ext i; fin_cases i <;> simp <;> ring
+
+/-- the constant of the squeeze: `1 / (N (N + h))`, `N = |v|`, `v = (e₁, e₂, h)` -/
+noncomputable def squeezeC (e₁ e₂ h : ℝ) : ℝ :=
+  (Real.sqrt (e₁ ^ 2 + e₂ ^ 2 + h ^ 2) * (Real.sqrt (e₁ ^ 2 + e₂ ^ 2 + h ^ 2) + h))⁻¹
+
+/-- **the squeeze of Section 4.8** (`P ↦ P′`): `p ↦ p − (p · e) e / (N (N + h))` multiplies the component of `p` along
+`e = (e₁, e₂)` by `cos θ = h / N` and keeps the component across it: the projection of the base along `v` onto the
+plane normal to `v`, written in an orthonormal frame of that plane -/
+noncomputable def squeeze (e₁ e₂ h : ℝ) : ℝ × ℝ →ₗ[ℝ] Plane :=
+  linP (1 - squeezeC e₁ e₂ h * e₁ ^ 2) (-(squeezeC e₁ e₂ h * (e₁ * e₂))) (-(squeezeC e₁ e₂ h * (e₁ * e₂)))
+    (1 - squeezeC e₁ e₂ h * e₂ ^ 2)
+
+end
+
 -- END DEFINITIONS
 
 end Heptahedra

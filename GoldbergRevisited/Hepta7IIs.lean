@@ -3,7 +3,7 @@ module
 public import GoldbergRevisited.Hepta7II
 public import GoldbergRevisited.HeptaHalf
 public import GoldbergRevisited.HeptaHex
-public import GoldbergRevisited.Hepta7IV  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.FamilyTRD  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

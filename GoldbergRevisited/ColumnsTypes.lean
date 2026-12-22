@@ -3,6 +3,7 @@ module
 public import GoldbergRevisited.Columns
 public import GoldbergRevisited.Hepta7IIIC
 public import GoldbergRevisited.Hepta7VT
+public import GoldbergRevisited.Hepta7Vp52  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

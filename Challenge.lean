@@ -15,7 +15,8 @@ parent solid cut off by planes, rebuilt from Goldberg's constructions, each fami
 (definitions in the namespace `GoldbergRevisited.Heptahedra` below). The pentagonal prisms 7-I to 7-IX are stated for
 right prisms over every convex pentagon of the type in a normal form (7-I also inclined, 7-II also inclined along or
 across the glide axis of its tiling, types 3 and 4 also turned and scaled in the plane about a corner; 7-II-s over every symmetric type-2 base); the forms with suffix -0, -1, -2
-and -s-0 are members of the family theorems. 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
+and -s-0 are members of the family theorems or have their own. Version 2 adds Proposition 3 (columns, every convex
+polygon) and the exact convex ranges of the normal forms of types 2 and 6 to 9 (`t2_convex_iff` ... `t9_convex`). 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
 construction for them). The definitions block begins with the Part I and Part II definitions, unchanged, because the
 Part III statements use `Space`, `FillsSpace` and helpers from them.
 -/
@@ -808,6 +809,28 @@ section
 def goldberg7XXXV : Set Space :=
   convexHull ℝ {!₂[1, -1, -1], !₂[0, -1, -1], !₂[1, -1, 1], !₂[0, -1, 1], !₂[1, 1, 1], !₂[0, 1, 1], !₂[0, 0, 2]}
 end
+section
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+def IsConvexBody2 (Q : Set Plane) : Prop :=
+  IsCompact Q ∧ Convex ℝ Q ∧ (interior Q).Nonempty
+def IsTiling2 {ι : Type} (Q : Set Plane) (g : ι → Plane ≃ᵃⁱ[ℝ] Plane) : Prop :=
+  IsConvexBody2 Q ∧ Countable ι ∧ (⋃ i, g i '' Q) = univ ∧
+    (Pairwise fun i j => Disjoint (interior (g i '' Q)) (interior (g j '' Q))) ∧
+    ∀ B : Set Plane, Bornology.IsBounded B → {i | (g i '' Q ∩ B).Nonempty}.Finite
+def TilesPlane (Q : Set Plane) : Prop :=
+  ∃ (ι : Type) (g : ι → Plane ≃ᵃⁱ[ℝ] Plane), IsTiling2 Q g
+def inclPrism (S : Set (ℝ × ℝ)) (e₁ e₂ h : ℝ) : Set Space :=
+  convexHull ℝ (liftP 0 '' S ∪ (fun p : ℝ × ℝ => !₂[p.1 + e₁, p.2 + e₂, h]) '' S)
+noncomputable def linP (m11 m12 m21 m22 : ℝ) : ℝ × ℝ →ₗ[ℝ] Plane where
+  toFun p := !₂[m11 * p.1 + m12 * p.2, m21 * p.1 + m22 * p.2]
+  map_add' p q := by ext i; fin_cases i <;> simp <;> ring
+  map_smul' c p := by ext i; fin_cases i <;> simp <;> ring
+noncomputable def squeezeC (e₁ e₂ h : ℝ) : ℝ :=
+  (Real.sqrt (e₁ ^ 2 + e₂ ^ 2 + h ^ 2) * (Real.sqrt (e₁ ^ 2 + e₂ ^ 2 + h ^ 2) + h))⁻¹
+noncomputable def squeeze (e₁ e₂ h : ℝ) : ℝ × ℝ →ₗ[ℝ] Plane :=
+  linP (1 - squeezeC e₁ e₂ h * e₁ ^ 2) (-(squeezeC e₁ e₂ h * (e₁ * e₂))) (-(squeezeC e₁ e₂ h * (e₁ * e₂)))
+    (1 - squeezeC e₁ e₂ h * e₂ ^ 2)
+end
 -- END DEFINITIONS
 theorem goldberg7I_fillsSpace {f₁ f₂ f₃ E : Space} (o : Space) {s : ℝ} (h12 : 0 < rdet f₁ f₂ E) (h13 : 0 ≤ rdet f₁ f₃ E) (h23 : 0 ≤ rdet f₂ f₃ E) (h33 : 0 < rdet f₁ f₃ E + rdet f₂ f₃ E) (hs : |s| ≤ 1 / 2) (hcop : rdet f₁ f₂ f₃ = 0) : FillsSpace (goldberg7I f₁ f₂ f₃ E o s) := by
   sorry
@@ -928,6 +951,20 @@ theorem t7_member : ConvexPos5 (t7A (1/4)) (t7B (1/4)) (t7C (1/4)) (t7D (1/4)) (
 theorem t8_member : ConvexPos5 (t8A (1/2)) (t8B (1/2)) (t8C (1/2)) (t8D (1/2)) (t8E (1/2)) := by
   sorry
 theorem t9_member : ConvexPos5 (t9P0A (1/3)) (t9P0B (1/3)) (t9P0C (1/3)) (t9P0D (1/3)) (t9P0E (1/3)) := by
+  sorry
+theorem columns_fillsSpace {S : Set (ℝ × ℝ)} (hS : S.Finite) {e₁ e₂ h : ℝ} (hh : 0 < h) (ht : TilesPlane (squeeze e₁ e₂ h '' convexHull ℝ S)) : FillsSpace (inclPrism S e₁ e₂ h) := by
+  sorry
+theorem t2_convex_iff (a2 b1 b2 l : ℝ) : ConvexPos5 (t2A a2 b1 b2 l) (t2B a2 b1 b2 l) (t2C a2 b1 b2 l) (t2D a2 b1 b2 l) (t2E a2 b1 b2 l) ↔ 0 < l ∧ l < 1 ∧ a2 < b2 ∧ 0 < (1 - l) * (a2 - b2 * (1 + 2 * b1)) + l * (b2 - a2 * (1 + 2 * b1)) ∧ 0 < (1 - l) * (a2 + b2 * (3 + 2 * b1)) + l * (a2 * (5 + 2 * b1) - b2) := by
+  sorry
+theorem t6_convex_iff (t : ℝ) : ConvexPos5 (t6A t) (t6B t) (t6C t) (t6D t) (t6E t) ↔ 2 - Real.sqrt 3 < t ∧ t < 1 := by
+  sorry
+theorem t7_convex_iff (t : ℝ) : ConvexPos5 (t7A t) (t7B t) (t7C t) (t7D t) (t7E t) ↔ 0 < t ∧ t < Real.sqrt (Real.sqrt 5 - 2) := by
+  sorry
+theorem t8_convex_iff (t : ℝ) : ConvexPos5 (t8A t) (t8B t) (t8C t) (t8D t) (t8E t) ↔ 0 < t ∧ t < 1 := by
+  sorry
+theorem t9_convex_iff (w : ℝ) : ConvexPos5 (t9P0A w) (t9P0B w) (t9P0C w) (t9P0D w) (t9P0E w) ↔ 0 < (w ^ 2 + 4 * w - 1) * (1 - w - w ^ 2) := by
+  sorry
+theorem t9_convex {w : ℝ} (h1 : Real.sqrt 5 - 2 < w) (h2 : w < (Real.sqrt 5 - 1) / 2) : ConvexPos5 (t9P0A w) (t9P0B w) (t9P0C w) (t9P0D w) (t9P0E w) := by
   sorry
 end Heptahedra
 end GoldbergRevisited

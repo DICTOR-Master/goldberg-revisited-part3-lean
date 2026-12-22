@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.PentaChart
-public import GoldbergRevisited.Hepta7IIIC  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.Hepta7Vp54  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

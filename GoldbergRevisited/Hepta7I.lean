@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.HexaQuad
-public import GoldbergRevisited.PentaCuts  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.ConvexRanges  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

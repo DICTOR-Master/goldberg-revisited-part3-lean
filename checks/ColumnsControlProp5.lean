@@ -1,4 +1,6 @@
-import GoldbergRevisited.ColumnsProp5
+module
+
+public import GoldbergRevisited.ColumnsProp5
 /-! Failing controls for the inclined prisms of Proposition 5: each theorem of `ColumnsProp5` with the member perturbed
 (first parameter raised by 1/100) and the same proof. Every theorem below must be REJECTED (seven theorems, each with errors).
 Run: `lake env lean checks/ColumnsControlProp5.lean`. -/

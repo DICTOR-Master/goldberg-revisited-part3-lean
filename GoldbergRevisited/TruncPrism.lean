@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.Split
 public import GoldbergRevisited.CubePyramid
-public import GoldbergRevisited.FamilyTRD  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.Tiling  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

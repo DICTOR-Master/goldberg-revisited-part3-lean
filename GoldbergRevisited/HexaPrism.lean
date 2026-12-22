@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.TruncPrism
 public import GoldbergRevisited.HexaBasic
-public import GoldbergRevisited.FamilyControls  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.CubePyramid  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

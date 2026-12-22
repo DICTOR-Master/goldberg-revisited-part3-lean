@@ -2,7 +2,7 @@ module
 
 public import GoldbergRevisited.HexaPrism
 public import GoldbergRevisited.Split
-public import GoldbergRevisited.PrismLift  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.PentaChart  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

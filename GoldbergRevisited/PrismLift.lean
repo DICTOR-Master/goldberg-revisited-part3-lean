@@ -2,6 +2,7 @@ module
 
 public import GoldbergRevisited.PolyLocal
 public import GoldbergRevisited.HexaHouse
+public import GoldbergRevisited.PentaPrisms  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

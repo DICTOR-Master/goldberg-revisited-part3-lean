@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.FamilyIII
-public import GoldbergRevisited.Transfer  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.HexaPrism  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 

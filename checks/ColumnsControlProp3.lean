@@ -1,4 +1,6 @@
-import GoldbergRevisited.ColumnsTypes
+module
+
+public import GoldbergRevisited.ColumnsTypes
 /-! Failing controls for Proposition 3 (columns) and its lemmas: perturbed statements, each "proved" by the true
 theorem. Every `example` below must be REJECTED (five errors). Run: `lake env lean checks/ColumnsControlProp3.lean`. -/
 open GoldbergRevisited Set

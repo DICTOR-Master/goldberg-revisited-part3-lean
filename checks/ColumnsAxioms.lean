@@ -1,4 +1,6 @@
-import GoldbergRevisited.ColumnsProp5
+module
+
+public import GoldbergRevisited.ColumnsProp5
 /-! Axioms of the new theorems (Proposition 3, columns, and the inclined prisms of Proposition 5). Expected for each:
 `[propext, Classical.choice, Quot.sound]`. Run: `lake env lean checks/ColumnsAxioms.lean`. -/
 #print axioms GoldbergRevisited.column_tiling

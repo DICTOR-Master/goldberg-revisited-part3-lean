@@ -13,17 +13,25 @@ project:
     ranges, the heptahedron fills Euclidean 3-space in a strict sense: it is a
     compact convex body with non-empty interior, and countably many isometric
     copies cover space, have pairwise disjoint interiors and are locally
-    finite. The pentagonal prisms 7-II to 7-IX are proved as right prisms
-    (7-I right or inclined; inclined 7-II leaning along or across the glide
-    axis of its tiling). Routes: the tiling certificates, prism, covering,
+    finite, in the normal forms and parameter ranges of the theorems. The
+    pentagonal prisms 7-II to 7-IX are proved as right prisms (7-I right or
+    inclined; inclined 7-II leaning along or across the glide axis of its
+    tiling, Proposition 4); Proposition 3 (an inclined prism fills space when
+    its base, squeezed along the lean, tiles the plane) is proved for every
+    convex polygon. The exact convex ranges of the normal forms of types 2
+    and 6 to 9 are proved: type 6 exactly for 2 − √3 < t < 1, type 7 for
+    0 < t < √(√5 − 2), type 8 for 0 < t < 1, James's pentagon on its whole
+    family range, type 2 exactly when 0 < l < 1, a₂ < b₂ and two polynomial
+    signs hold. Routes: the tiling certificates, prism, covering,
     volume and half routes of Parts I and II; for the prisms over the
     pentagons of types 2 and 6 to 9, whose tilings are not tile-transitive
     and in two cases not edge-to-edge, a covering argument from local charts
     at the corners and sides of finitely many pentagons; James's tiling of his
-    pentagon made exact in one parameter w, for √5 − 2 < w < (√5 − 1)/2 with the pentagon convex. The
+    pentagon made exact in one parameter w, for √5 − 2 < w < (√5 − 1)/2. The
     definitions and library of DICTO's Part I entry (PALOMAR-2026-12-06-000062)
     and Part II entry (PALOMAR-2026-12-12-000015 v1) are carried
-    over unchanged. This formalises Theorem 1 of DICTO's paper #135.
+    over unchanged. This formalises Theorem 1 and Propositions 2, 3 and 4
+    of DICTO's paper #135.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -35,21 +43,24 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part III: The Heptahedra (paper #135, Version 1, 14 December 2026; Theorem 1)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part III: The Heptahedra (paper #135, Version 2, 17 December 2026; Theorem 1, Propositions 2, 3 and 4)"
     authors:
       - "DICTO"
-    id: "doi:10.5281/zenodo.25150972"
+    id: "doi:10.5281/zenodo.25306905"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.25150972"
+    location: "https://doi.org/10.5281/zenodo.25306905"
     relationship: "formalizes"
     note: >-
-      Theorem 1 (every class of Goldberg's 1978 table, for the ranges of its
-      constructions; the pentagonal prisms as right prisms, 7-I and 7-II also
-      inclined as stated) is formalised. Not formalised: the check of his
-      table and text (Section 5, Table 2), the column proposition for
-      inclined prisms in general (Section 4.8, proved by hand), the inclined
-      survey, the exact shape counts of the halves at every slope, the Dehn
-      invariants.
+      Theorem 1 (every class of Goldberg's 1978 table, in the normal forms
+      and parameter ranges of the theorems; the pentagonal prisms as right
+      prisms, 7-I and 7-II also inclined as stated), Proposition 2 (7-IX),
+      Proposition 3 (columns, for every convex polygon), Proposition 4
+      (inclined 7-II along and across the glide axis) and the exact convex
+      ranges of the normal forms of types 2 and 6 to 9 (which the paper gives
+      from float scans) are formalised. Not formalised: the inclined prisms
+      beyond Propositions 3 and 4 (the exact searches of Propositions 5 and
+      6, computer algebra); the check of his table and text (Section 5,
+      Table 2); the exact shape counts of the halves at every slope.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling heptahedra"
@@ -129,13 +140,21 @@ related_formalizations:
 status:
   scope: >-
     Formalised: FillsSpace for every class of Goldberg's 1978 table of
-    heptahedra, for every value of its parameters in the stated ranges
-    (goldberg7I_fillsSpace, goldberg7Is_fillsSpace, goldberg7II_fillsSpace, goldberg7IIs_fillsSpace, goldberg7IIs_symmetric, goldberg7IIi_along, goldberg7IIi_across, goldberg7III_fillsSpace, t3C_fillsSpace, goldberg7IIIs_fillsSpace, goldberg7IV_fillsSpace, t4C_fillsSpace, goldberg7IVs_fillsSpace, goldberg7V_fillsSpace, goldberg7VI_fillsSpace, goldberg7VII_fillsSpace, goldberg7VIII_fillsSpace, goldberg7IX_fillsSpace, goldberg7IXs_fillsSpace, goldberg7X_fillsSpace, goldberg7X0_fillsSpace, goldberg7XI_fillsSpace, goldberg7XII_fillsSpace, goldberg7XIII_fillsSpace, goldberg7XIII0_fillsSpace, goldberg7XIV_fillsSpace, goldberg7XIV0_fillsSpace, goldberg7XV_fillsSpace, goldberg7XVI_fillsSpace, goldberg7XVII_fillsSpace, goldberg7XVIII_fillsSpace, goldberg7XVIII0_fillsSpace, goldberg7XIX_fillsSpace, goldberg7XX_fillsSpace, goldberg7XXI_fillsSpace, goldberg7XXII_fillsSpace, goldberg7XXII0_fillsSpace, goldberg7XXIII_fillsSpace, goldberg7XXIV_fillsSpace, goldberg7XXV_fillsSpace, goldberg7XXVI_fillsSpace, goldberg7XXVII_fillsSpace, goldberg7XXVII1_fillsSpace, goldberg7XXVIII_fillsSpace, goldberg7XXVIII1_fillsSpace, goldberg7XXIX_fillsSpace, goldberg7XXIX1_fillsSpace, goldberg7XXX_fillsSpace, goldberg7XXXI_fillsSpace, goldberg7XXXII_fillsSpace, goldberg7XXXIII_fillsSpace, goldberg7XXXIV_fillsSpace, goldberg7XXXIV1_fillsSpace, goldberg7XXXIV2_fillsSpace, goldberg7XXXV_fillsSpace; namespace GoldbergRevisited.Heptahedra). The pentagonal prisms
+    heptahedra, for every value of its parameters in the ranges of the
+    hypotheses, Proposition 3 (columns) for every convex polygon, and the
+    exact convex ranges of the normal forms of types 2 and 6 to 9
+    (goldberg7I_fillsSpace, goldberg7Is_fillsSpace, goldberg7II_fillsSpace, goldberg7IIs_fillsSpace, goldberg7IIs_symmetric, goldberg7IIi_along, goldberg7IIi_across, goldberg7III_fillsSpace, t3C_fillsSpace, goldberg7IIIs_fillsSpace, goldberg7IV_fillsSpace, t4C_fillsSpace, goldberg7IVs_fillsSpace, goldberg7V_fillsSpace, goldberg7VI_fillsSpace, goldberg7VII_fillsSpace, goldberg7VIII_fillsSpace, goldberg7IX_fillsSpace, goldberg7IXs_fillsSpace, goldberg7X_fillsSpace, goldberg7X0_fillsSpace, goldberg7XI_fillsSpace, goldberg7XII_fillsSpace, goldberg7XIII_fillsSpace, goldberg7XIII0_fillsSpace, goldberg7XIV_fillsSpace, goldberg7XIV0_fillsSpace, goldberg7XV_fillsSpace, goldberg7XVI_fillsSpace, goldberg7XVII_fillsSpace, goldberg7XVIII_fillsSpace, goldberg7XVIII0_fillsSpace, goldberg7XIX_fillsSpace, goldberg7XX_fillsSpace, goldberg7XXI_fillsSpace, goldberg7XXII_fillsSpace, goldberg7XXII0_fillsSpace, goldberg7XXIII_fillsSpace, goldberg7XXIV_fillsSpace, goldberg7XXV_fillsSpace, goldberg7XXVI_fillsSpace, goldberg7XXVII_fillsSpace, goldberg7XXVII1_fillsSpace, goldberg7XXVIII_fillsSpace, goldberg7XXVIII1_fillsSpace, goldberg7XXIX_fillsSpace, goldberg7XXIX1_fillsSpace, goldberg7XXX_fillsSpace, goldberg7XXXI_fillsSpace, goldberg7XXXII_fillsSpace, goldberg7XXXIII_fillsSpace, goldberg7XXXIV_fillsSpace, goldberg7XXXIV1_fillsSpace, goldberg7XXXIV2_fillsSpace, goldberg7XXXV_fillsSpace, columns_fillsSpace, t2_convex_iff, t6_convex_iff, t7_convex_iff, t8_convex_iff, t9_convex_iff, t9_convex, t2_member, t6_member, t7_member, t8_member, t9_member; namespace GoldbergRevisited.Heptahedra). The pentagonal prisms
     7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II
-    leaning along or across its glide axis. Not formalised: the other
-    inclined prisms (open); the check of Goldberg's table and text; Dehn
-    invariants; whether the list of space-filling heptahedra is complete
-    (open).
+    leaning along or across its glide axis (Proposition 4). Not formalised:
+    the inclined prisms 7-III to 7-IX and the leans of 7-II off its glide
+    axes (Propositions 5 and 6 of the paper are exact computer algebra; the
+    library module ColumnsProp5 proves the Proposition 5(b) prisms and the
+    5(c) example from columns_fillsSpace, outside the compared theorems);
+    whether Goldberg's list is complete (open); the check of his table and
+    text (Section 5 and Table 2); that the normal forms of types 2 and 6 to
+    9 reach every pentagon of the type; the identification of each rebuilt
+    solid with Goldberg's drawing (7-X-0, 7-XV and 7-XV-0 are our
+    reconstructions).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -152,7 +171,7 @@ automation:
         scripts from the study data and checked in Lean by decide +kernel;
         plain Mathlib tactics otherwise.
       cost:
-        wall_time: "about three days (11-13 December 2026)"
+        wall_time: "about three days (11-13 December 2026), revisions 18-20 and 22 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -173,11 +192,20 @@ fidelity:
     parameters, as a parameterized realization of its family; different
     parameter values can give similar pieces. (2) The prisms over types 2
     and 6 to 9 are stated in the normal forms of Section 4 of the paper,
-    under the convexity of the pentagon (shown satisfiable, among the
-    compared theorems, by t2_member, t6_member, t7_member, t8_member and
-    t9_member; the exact convex ranges are not formalised); types 3 and 4 are also stated with the base turned and scaled in its
-    plane about its corner at the origin, bases horizontal (t3C_fillsSpace,
-    t4C_fillsSpace). (3) 7-X-0, 7-XV and
+    under the convexity of the pentagon (ConvexPos5), 7-II also with
+    0 < l < 1 and 7-IX with √5 − 2 < w < (√5 − 1)/2; the exact sets where
+    ConvexPos5 holds are t2_convex_iff, t6_convex_iff, t7_convex_iff,
+    t8_convex_iff and t9_convex_iff (on the 7-IX range it always holds,
+    t9_convex), and t2_member to t9_member give one member each; that the
+    normal forms reach every pentagon of the type is not formalised. Types
+    3 and 4 are also stated with the base turned and scaled in its plane
+    about its corner at the origin, bases horizontal (t3C_fillsSpace,
+    t4C_fillsSpace); type 5 in normal position. 7-II-s, 7-III-s and 7-IX-s
+    (goldberg7IIs_fillsSpace, goldberg7IIIs_fillsSpace,
+    goldberg7IXs_fillsSpace) are proved on fixed symmetric members
+    (a2 = 3/8, b1 = -1/4, b2 = 5/8, l = 1/2; e = 1/2; D = π/2), 7-IV-s on
+    the members b1 = 1/2; 7-II-s also on every symmetric base
+    (goldberg7IIs_symmetric). (3) 7-X-0, 7-XV and
     7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
     of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
     form (7-II-s, 7-III-s, 7-IX-s, 7-XII, 7-XV, 7-XX). (5) FillsSpace allows
@@ -189,8 +217,9 @@ fidelity:
     in their normal forms (7-V in normal position, A = 0, AB = AE = 1). (7) Several
     theorems hold on a larger set than the heptahedral members (all slopes
     and cuts, closed ranges); the extra members are other convex solids.
-    goldberg7XIII0, goldberg7XIV0, goldberg7XVIII0 and goldberg7XXII0 are
-    special cases of the family theorems.
+    goldberg7XIII0 and goldberg7XVIII0 are defined as members of the
+    families of goldberg7XIII and goldberg7XVIII; goldberg7XIV0 and
+    goldberg7XXII0 are separate hulls with their own theorems.
 
 review:
   status: "self-assessed"
@@ -198,10 +227,13 @@ review:
     - "none"
   notes: >-
     The statement file was compared with #135 (correspondence table in
-    README.md). Outside the repository, on the entry's Lean files (identical in the
-    release commit): a copy of the
+    README.md). Comparator control, outside the repository: a copy of the
     entry with the 7-I hypothesis |s| <= 1/2 changed to |s| <= 1 is rejected
-    by the comparator ("theorem statement do not match"). The paper has not
+    by the comparator ("theorem statement do not match"). In the repository,
+    checks/ConvexRangesControl.lean (seven perturbed convex ranges) and
+    checks/ColumnsControlProp3.lean (five perturbed forms of Proposition 3)
+    are rejected by Lean; the library module ConvexRangesControls refutes
+    each perturbed range by one member, evaluated exactly. The paper has not
     had human peer review.
 
 alignment:
@@ -221,7 +253,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7II_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-II, right prisms over type-2 pentagons in the normal form of Section 4."
+      note: "7-II, right prisms of every height H > 0 over every convex type-2 pentagon in the normal form of Section 4 (0 < l < 1, hc)."
     - source: "#135 Theorem 1, 7-II-s"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIs_fillsSpace"
       module: "Challenge"
@@ -231,17 +263,17 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIs_symmetric"
       module: "Challenge"
       status: "proved"
-      note: "7-II-s and 7-II-s-0: every half of the right prism over every strictly convex symmetric type-2 pentagon of the normal form (hρ: a reflection p ↦ M p + o, M = [[c, s], [s, −c]], maps its corners to its corners), cut by every plane through the prism's 2-fold axis (hm0, hm1, hd)."
-    - source: "#135 Theorem 1, inclined 7-II"
+      note: "7-II-s and 7-II-s-0: every half of the right prism over every strictly convex (hc) symmetric type-2 pentagon of the normal form, 0 < l < 1 (hρ: a reflection p ↦ M p + o, M = [[c, s], [s, −c]], maps its corners to its corners), cut by every plane through the prism's 2-fold axis (hm0, hm1, hd)."
+    - source: "#135 Proposition 4, inclined 7-II along the glide axis"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIi_along"
       module: "Challenge"
       status: "proved"
-      note: "inclined 7-II, lateral edges leaning along the glide axis."
-    - source: "#135 Theorem 1, inclined 7-II"
+      note: "inclined 7-II over every convex type-2 pentagon of the normal form (0 < l < 1, hc), every height H > 0, lateral vector (κH, 0, H), every real κ."
+    - source: "#135 Proposition 4, inclined 7-II across the glide axis"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIi_across"
       module: "Challenge"
       status: "proved"
-      note: "inclined 7-II, lateral edges leaning across the glide axis."
+      note: "the same with lateral vector (0, κH, H)."
     - source: "#135 Theorem 1, 7-III in normal position"
       lean: "GoldbergRevisited.Heptahedra.goldberg7III_fillsSpace"
       module: "Challenge"
@@ -256,7 +288,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IIIs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-III-s, and 7-III-s-0 at m = ±2h/3, ±h."
+      note: "7-III-s on the fixed symmetric member e = 1/2, every slope m (7-III-s-0 at m = ±2h/3, ±h)."
     - source: "#135 Theorem 1, 7-IV in normal position"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IV_fillsSpace"
       module: "Challenge"
@@ -271,7 +303,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IVs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-IV-s."
+      note: "7-IV-s on the symmetric members b1 = 1/2, -1/2 < b2 <= 0, every slope m."
     - source: "#135 Theorem 1, 7-V"
       lean: "GoldbergRevisited.Heptahedra.goldberg7V_fillsSpace"
       module: "Challenge"
@@ -292,7 +324,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "7-VIII (normal form, Section 4)."
-    - source: "#135 Theorem 1, 7-IX"
+    - source: "#135 Theorem 1 and Proposition 2, 7-IX"
       lean: "GoldbergRevisited.Heptahedra.goldberg7IX_fillsSpace"
       module: "Challenge"
       status: "proved"
@@ -301,7 +333,7 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7IXs_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-IX-s, and 7-IX-s-0 at m = ±H/2, ±H."
+      note: "7-IX-s on the fixed symmetric member D = π/2 (w = √2 − 1), every slope m (7-IX-s-0 at m = ±H/2, ±H)."
     - source: "#135 Theorem 1, 7-X"
       lean: "GoldbergRevisited.Heptahedra.goldberg7X_fillsSpace"
       module: "Challenge"
@@ -507,6 +539,41 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "A convex member of the type-9 (James) normal form (w = 1/3): the convexity hypothesis is satisfiable."
+    - source: "#135 Proposition 3 (columns)"
+      lean: "GoldbergRevisited.Heptahedra.columns_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "For every finite corner set S (every convex polygon) and lateral vector (e1, e2, h), h > 0: if the base squeezed along the lean (squeeze e1 e2 h, the projection along v onto the plane normal to v in an orthonormal frame) tiles the plane, the prism inclPrism S e1 e2 h fills space."
+    - source: "#135 Section 4.2 and the remark on convexity over the whole range, type 2"
+      lean: "GoldbergRevisited.Heptahedra.t2_convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "The type-2 normal form is convex (ConvexPos5) exactly when 0 < l < 1, a2 < b2, (1 - l)(a2 - b2(1 + 2b1)) + l(b2 - a2(1 + 2b1)) > 0 and (1 - l)(a2 + b2(3 + 2b1)) + l(a2(5 + 2b1) - b2) > 0 (the paper states no type-2 range)."
+    - source: "#135 Section 4.3 and the remark on convexity over the whole range, type 6"
+      lean: "GoldbergRevisited.Heptahedra.t6_convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Type 6 is convex exactly for 2 - √3 < t < 1 (paper, float scan: 0.268 < t < 1)."
+    - source: "#135 Section 4.3 and the remark on convexity over the whole range, type 7"
+      lean: "GoldbergRevisited.Heptahedra.t7_convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Type 7 is convex exactly for 0 < t < √(√5 - 2) ≈ 0.48587 (paper, float scan: 0 < t < 0.4858)."
+    - source: "#135 Section 4.3 and the remark on convexity over the whole range, type 8"
+      lean: "GoldbergRevisited.Heptahedra.t8_convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Type 8 is convex exactly for 0 < t < 1 (paper, float scan: 0 < t < 1)."
+    - source: "#135 Section 4.4 and the remark on convexity over the whole range, type 9"
+      lean: "GoldbergRevisited.Heptahedra.t9_convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "James's pentagon in the frame of its tiling is convex exactly when (w² + 4w - 1)(1 - w - w²) > 0: the family √5 - 2 < w < (√5 - 1)/2, or -2 - √5 < w < -(1 + √5)/2 (outside the family)."
+    - source: "#135 Section 4.4 and the remark on convexity over the whole range, type 9"
+      lean: "GoldbergRevisited.Heptahedra.t9_convex"
+      module: "Challenge"
+      status: "proved"
+      note: "James's pentagon is convex on the whole family range √5 - 2 < w < (√5 - 1)/2 (paper: the whole range of w)."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

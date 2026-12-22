@@ -1,7 +1,7 @@
 module
 
 public import GoldbergRevisited.Hepta7XXVIII
-public import GoldbergRevisited.Hepta7IIs  -- lane import (scripts/chain_all.py)
+public import GoldbergRevisited.HeptaHex  -- lane import (scripts/chain_all.py)
 
 @[expose] public section
 
