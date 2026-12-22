@@ -19,7 +19,8 @@ project:
     tiling, Proposition 4); Proposition 3 (an inclined prism fills space when
     its base, squeezed along the lean, tiles the plane) is proved for every
     convex polygon. The exact convex ranges of the normal forms of types 2
-    and 6 to 9 are proved: type 6 exactly for 2 − √3 < t < 1, type 7 for
+    and 6 to 9 are proved (ConvexPos5: strictly convex, corners in
+    counterclockwise order): type 6 exactly for 2 − √3 < t < 1, type 7 for
     0 < t < √(√5 − 2), type 8 for 0 < t < 1, James's pentagon on its whole
     family range, type 2 exactly when 0 < l < 1, a₂ < b₂ and two polynomial
     signs hold. Routes: the tiling certificates, prism, covering,
@@ -89,6 +90,14 @@ sources:
     relationship: "background"
     note: "The cell whose quarters are 7-XVIII and 7-XVIII-0, as read in Section 5 of #135."
     author_endorsement: "n/a"
+  - title: "Three infinite families of tetrahedral space-fillers"
+    authors:
+      - "M. Goldberg"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 16 (1974) 348-354"
+    relationship: "background"
+    note: "The prismatic fibres (p. 350), the idea behind Proposition 3 (columns)."
+    author_endorsement: "n/a"
   - title: "On paving the plane"
     authors:
       - "R. B. Kershner"
@@ -151,10 +160,12 @@ status:
     library module ColumnsProp5 proves the Proposition 5(b) prisms and the
     5(c) example from columns_fillsSpace, outside the compared theorems);
     whether Goldberg's list is complete (open); the check of his table and
-    text (Section 5 and Table 2); that the normal forms of types 2 and 6 to
+    text (Section 5 and Table 2); the exact shape counts of the halves at
+    every slope; that the normal forms of types 2 and 6 to
     9 reach every pentagon of the type; the identification of each rebuilt
     solid with Goldberg's drawing (7-X-0, 7-XV and 7-XV-0 are our
-    reconstructions).
+    reconstructions; 7-XVIII and 7-XVIII-0 follow our reading of the cell
+    of Goldberg's 1981 paper).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -192,7 +203,8 @@ fidelity:
     parameters, as a parameterized realization of its family; different
     parameter values can give similar pieces. (2) The prisms over types 2
     and 6 to 9 are stated in the normal forms of Section 4 of the paper,
-    under the convexity of the pentagon (ConvexPos5), 7-II also with
+    under the convexity of the pentagon (ConvexPos5: strictly convex,
+    corners A to E in counterclockwise order), 7-II also with
     0 < l < 1 and 7-IX with √5 − 2 < w < (√5 − 1)/2; the exact sets where
     ConvexPos5 holds are t2_convex_iff, t6_convex_iff, t7_convex_iff,
     t8_convex_iff and t9_convex_iff (on the 7-IX range it always holds,
@@ -578,4 +590,5 @@ alignment:
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
   credits as listed under sources and as cited in the paper: Goldberg
-  (1978, 1981); Kershner; Reinhardt; James.
+  (1974, 1978, 1981); Kershner; Reinhardt; R. E. James III (1975;
+  Schattschneider 1978).

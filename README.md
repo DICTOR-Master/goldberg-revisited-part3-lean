@@ -8,7 +8,8 @@ in the normal forms and parameter ranges stated below, with the exact convex ran
 **Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling heptahedra in
 *On the space-filling heptahedra* (Geom. Dedicata 7 (1978) 175–184): fifty-six symbols in thirty-five classes, 7-I to
 7-XXXV, most of them infinite families, with constructions in the text for all but the pentagonal prisms 7-I to 7-IX,
-which he bases on the plane-filling pentagons of Kershner and of James, and 7-X-0, 7-XV and 7-XV-0, for which his
+which he bases on the plane-filling pentagons of Kershner and of Richard E. James III (1975; Goldberg's "type 9", type
+10 in the current numbering; see Schattschneider, Math. Mag. 51 (1978) 29–44), and 7-X-0, 7-XV and 7-XV-0, for which his
 text gives no construction: these three are our reconstructions. New: a machine-checked proof that **every member
 of every one of the fifty-six families fills space**, in the normal forms and parameter ranges stated below (the
 pentagonal prisms 7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II leaning along or across the glide
@@ -17,9 +18,11 @@ space of Parts I and II (compact convex body with non-empty interior, countably 
 disjoint interiors, locally finite). The prisms over the pentagons of types 2 and 6 to 9, whose tilings are not
 tile-transitive and in two cases not edge-to-edge, are proved by a covering argument from local charts; James's tiling of
 his pentagon (7-IX) is made exact in one parameter w, for √5 − 2 < w < (√5 − 1)/2. Version 2 of this entry adds
-Proposition 3 of the paper (columns: an inclined prism fills space when its base, squeezed along the lean, tiles the
+Proposition 3 of the paper (columns, after Goldberg's prismatic fibres, J. Combin. Theory Ser. A 16 (1974) 348–354: an inclined prism fills space when its base, squeezed along the lean, tiles the
 plane), for every convex polygon, and the exact convex ranges of the normal forms of types 2 and 6 to 9, which the
-paper gives only from float scans: type 6 is convex exactly for 2 − √3 < t < 1, type 7 for 0 < t < √(√5 − 2), type 8
+paper gives only from float scans, as the exact sets where ConvexPos5 holds (the pentagon strictly convex, corners A, B,
+C, D, E in counterclockwise order; for t < 0 the normal forms of types 6, 7 and 8 are the mirror images, clockwise,
+and do not meet it): type 6 exactly for 2 − √3 < t < 1, type 7 for 0 < t < √(√5 − 2), type 8
 for 0 < t < 1, James's pentagon (type 9) on the whole family range, and type 2 exactly when 0 < l < 1, a₂ < b₂ and two
 more polynomial signs hold. We found no earlier machine-checked proof that Goldberg's heptahedra fill space (sources in
 the paper, Section 7). Question answered: does every heptahedron of Goldberg's table fill space, for every member of
@@ -146,13 +149,15 @@ leans of 7-II off its glide axes (the paper's Proposition 5 finds some by Propos
 the column route gives no others if the known list of tiling pentagons is complete; both are exact computer algebra,
 not Lean; the library module `ColumnsProp5` proves the Proposition 5(b) prisms and the 5(c) example from
 `columns_fillsSpace`, outside the compared theorems); whether Goldberg's list is complete (open); the check of his table
-and text (Section 5 and Table 2 of the paper, by exact computation); that the normal forms of types 2 and 6 to 9 reach
+and text (Section 5 and Table 2 of the paper, by exact computation); the exact shape counts of the halves at every
+slope; that the normal forms of types 2 and 6 to 9 reach
 every pentagon of the type; the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 5 give
 the reading; 7-X-0, 7-XV and 7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading of the cell of
 Goldberg's 1981 paper). FillsSpace allows any isometries, reflections included.
 
 The theorems for 7-II (right, symmetric halves and inclined), 7-VI, 7-VII, 7-VIII and 7-IX assume that the pentagon is
-strictly convex (`ConvexPos5`; the convexity hypothesis appears only for types 2 and 6 to 9); 7-II also assumes
+strictly convex with its corners A to E in counterclockwise order (`ConvexPos5`: every corner strictly to the left of
+every side not through it; the convexity hypothesis appears only for types 2 and 6 to 9); 7-II also assumes
 0 < l < 1 and 7-IX √5 − 2 < w < (√5 − 1)/2 (`hw1`, `hw2`). The exact sets where `ConvexPos5` holds are
 `t2_convex_iff`, `t6_convex_iff`, `t7_convex_iff`, `t8_convex_iff` and `t9_convex_iff`; on the 7-IX range it always
 holds (`t9_convex`). `t2_member`, `t6_member`, `t7_member`, `t8_member` and `t9_member` give one convex member each;
@@ -180,7 +185,7 @@ bash scripts/verify-comparator.sh
 
 The definitions block of `Challenge.lean` is a verbatim copy of `GoldbergRevisited/Statement.lean` (Parts I and II,
 then the Part III definitions in namespace `Heptahedra`), in one module; `scripts/compare_statements.py` checks it. Axioms: `propext`, `Classical.choice`,
-`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) are run on the 67 theorems by the official Palomar workflow.
+`Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) are run on the 67 theorems.
 Controls: the comparator control (a copy of `Challenge.lean` with the 7-I hypothesis |s| ≤ 1/2 changed to |s| ≤ 1 is
 rejected: theorem statements do not match); `checks/ConvexRangesControl.lean` (seven perturbed convex ranges, each
 rejected), refuted in the library by single exact members (`GoldbergRevisited/ConvexRangesControls.lean`: type 6 at
