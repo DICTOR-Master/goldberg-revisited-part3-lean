@@ -10,8 +10,8 @@ in the normal forms and parameter ranges stated below, with the exact convex ran
 7-XXXV, most of them infinite families, with constructions in the text for all but the pentagonal prisms 7-I to 7-IX,
 which he bases on the plane-filling pentagons of Kershner and of Richard E. James III (1975; Goldberg's "type 9", type
 10 in the current numbering; see Schattschneider, Math. Mag. 51 (1978) 29–44), and 7-X-0, 7-XV and 7-XV-0, for which his
-text gives no construction: these three are our reconstructions. New: a machine-checked proof that **every member
-of every one of the fifty-six families fills space**, in the normal forms and parameter ranges stated below (the
+text gives no construction: these three are our reconstructions. New: a machine-checked proof that **each of the fifty-six symbols fills space, for all parameters in the stated
+ranges** (7-III-s and 7-IX-s on one fixed symmetric member each, 7-IV-s on the symmetric members b₁ = 1/2), in the normal forms stated below (the
 pentagonal prisms 7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II leaning along or across the glide
 axis of its tiling), under the strict definition of filling
 space of Parts I and II (compact convex body with non-empty interior, countably many isometric copies, cover, pairwise
@@ -21,12 +21,12 @@ his pentagon (7-IX) is made exact in one parameter w, for √5 − 2 < w < (√5
 Proposition 3 of the paper (columns, after Goldberg's prismatic fibres, J. Combin. Theory Ser. A 16 (1974) 348–354: an inclined prism fills space when its base, squeezed along the lean, tiles the
 plane), for every convex polygon, and the exact convex ranges of the normal forms of types 2 and 6 to 9, which the
 paper gives only from float scans, as the exact sets where ConvexPos5 holds (the pentagon strictly convex, corners A, B,
-C, D, E in counterclockwise order; for t < 0 the normal forms of types 6, 7 and 8 are the mirror images, clockwise,
-and do not meet it): type 6 exactly for 2 − √3 < t < 1, type 7 for 0 < t < √(√5 − 2), type 8
+C, D, E in counterclockwise order; for t < 0 the normal forms of types 6, 7 and 8 do not meet it: they are clockwise;
+that they are the mirror images of the forms at −t is not a Lean statement): type 6 exactly for 2 − √3 < t < 1, type 7 for 0 < t < √(√5 − 2), type 8
 for 0 < t < 1, James's pentagon (type 9) on the whole family range, and type 2 exactly when 0 < l < 1, a₂ < b₂ and two
 more polynomial signs hold. We found no earlier machine-checked proof that Goldberg's heptahedra fill space (sources in
-the paper, Section 7). Question answered: does every heptahedron of Goldberg's table fill space, for every member of
-its family? Yes, with the prisms as stated above.
+the paper, Section 7). Question answered: does every heptahedron of Goldberg's table fill space, for all parameters in the stated
+ranges? Yes, with the prisms and the fixed symmetric members as stated above and under Scope.
 
 This entry extends DICTO's Part I entry ([goldberg-revisited-lean](https://github.com/DICTOR-Master/goldberg-revisited-lean),
 paper #129, registered on Palomar as PALOMAR-2026-12-06-000062) and DICTO's Part II entry ([goldberg-revisited-part2-lean](https://github.com/DICTOR-Master/goldberg-revisited-part2-lean),
@@ -190,7 +190,8 @@ Controls: the comparator control (a copy of `Challenge.lean` with the 7-I hypoth
 rejected: theorem statements do not match); `checks/ConvexRangesControl.lean` (seven perturbed convex ranges, each
 rejected), refuted in the library by single exact members (`GoldbergRevisited/ConvexRangesControls.lean`: type 6 at
 t = 1/4, type 7 at t = 49/100 and type 8 at t = 1 are not convex; James's pentagon at w = −3 is convex and at
-w = √5 − 2 is not; type 2 at (a₂, b₁, b₂, l) = (1, −1/2, 0, 1/2) and at l = 1 is not convex), and `checks/ColumnsControlProp3.lean` (five perturbed forms of Proposition 3, each rejected);
+w = √5 − 2 is not; type 2 at (a₂, b₁, b₂, l) = (1, −1/2, 0, 1/2) and at l = 1 is not convex), and `checks/ColumnsControlProp3.lean` (five perturbed claims, each rejected: three forms of Proposition 3, the column lemma
+with a period not positive, a pentagon outside the type-4 normal form);
 `checks/ConvexRangesAxioms.lean` and `checks/ColumnsAxioms.lean` print the axioms of the new theorems. `CLAIMS.md` maps
 every formalised claim of the paper to the theorems that prove it.
 

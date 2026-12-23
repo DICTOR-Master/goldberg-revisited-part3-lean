@@ -9,7 +9,7 @@ project:
     (1978) has fifty-six symbols in thirty-five classes, 7-I to 7-XXXV, most
     of them infinite families. Every one is rebuilt exactly (7-X-0, 7-XV and
     7-XV-0, for which his text gives no construction, are reconstructions,
-    marked as such) and, for every member of every family in the stated
+    marked as such) and, for every value of the parameters in the stated
     ranges, the heptahedron fills Euclidean 3-space in a strict sense: it is a
     compact convex body with non-empty interior, and countably many isometric
     copies cover space, have pairwise disjoint interiors and are locally
@@ -58,10 +58,7 @@ sources:
       Proposition 3 (columns, for every convex polygon), Proposition 4
       (inclined 7-II along and across the glide axis) and the exact convex
       ranges of the normal forms of types 2 and 6 to 9 (which the paper gives
-      from float scans) are formalised. Not formalised: the inclined prisms
-      beyond Propositions 3 and 4 (the exact searches of Propositions 5 and
-      6, computer algebra); the check of his table and text (Section 5,
-      Table 2); the exact shape counts of the halves at every slope.
+      from float scans) are formalised. Not formalised: see status.scope.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "On the space-filling heptahedra"
@@ -243,7 +240,9 @@ review:
     entry with the 7-I hypothesis |s| <= 1/2 changed to |s| <= 1 is rejected
     by the comparator ("theorem statement do not match"). In the repository,
     checks/ConvexRangesControl.lean (seven perturbed convex ranges) and
-    checks/ColumnsControlProp3.lean (five perturbed forms of Proposition 3)
+    checks/ColumnsControlProp3.lean (five perturbed claims: three forms of
+    Proposition 3, the column lemma with a period not positive, a pentagon
+    outside the type-4 normal form)
     are rejected by Lean; the library module ConvexRangesControls refutes
     each perturbed range by one member, evaluated exactly. The paper has not
     had human peer review.

@@ -2,7 +2,7 @@ module
 public import Mathlib
 @[expose] public section
 /-!
-# Goldberg Revisited, Part III: Goldberg's space-filling heptahedra fill space, every member of each family (statements)
+# Goldberg Revisited, Part III: Goldberg's space-filling heptahedra fill space, for all parameters in the stated ranges (statements)
 
 **What "fills space" means here** (as in Parts I and II). `IsTiling P g` (for a family `g : ι → Space ≃ᵃⁱ[ℝ] Space` of
 isometries of Euclidean 3-space) says: `P` is a convex body (compact, convex, with non-empty interior); the index type
