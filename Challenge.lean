@@ -17,7 +17,7 @@ right prisms over every convex pentagon of the type in a normal form (7-I also i
 across the glide axis of its tiling, types 3 and 4 also turned and scaled in the plane about a corner; 7-II-s over every symmetric type-2 base); the forms with suffix -0, -1, -2
 and -s-0 are members of the family theorems or have their own. Version 2 adds Proposition 3 (columns, every convex
 polygon) and the exact convex ranges of the normal forms of types 2 and 6 to 9 (`t2_convex_iff` ... `t9_convex`). 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
-construction for them). The definitions block begins with the Part I and Part II definitions, unchanged, because the
+construction for them); 7-X and 7-X-0 are also stated as Goldberg drew them (`goldberg7Xdrawn`, `goldberg7X0drawn`). The definitions block begins with the Part I and Part II definitions, unchanged, because the
 Part III statements use `Space`, `FillsSpace` and helpers from them.
 -/
 namespace GoldbergRevisited
@@ -503,6 +503,15 @@ def goldberg7X0 (s t u : ℝ) : Set Space :=
     !₂[0, 3 * t, 2 * u], !₂[s, 2 * t, 2 * u], !₂[-(2 * s), t, 2 * u], !₂[0, 3 * t, u]}
 end
 section
+variable (h : ℝ)
+/-- **Goldberg's 7-X as drawn** (`m > h`; the drawings of 7-X and 7-X-0 show the same prism): the half of the right
+prism on the symmetric type-3 pentagon (`t3` at `e = 1/2`) below the plane `m x + z = h/2` through its 2-fold axis -/
+def goldberg7Xdrawn (m : ℝ) : Set Space := t3 (1 / 2) h ∩ {z | inner ℝ (!₂[m, 0, 1] : Space) z ≤ h / 2}
+/-- **Goldberg's 7-X-0 as drawn**: the same prism halved by the plane through its axis and the corners
+`(-1/2, -√3/2, h)` and `(1/2, -√3/2, 0)` (`m = h`) -/
+def goldberg7X0drawn : Set Space := goldberg7Xdrawn h h
+end
+section
 variable (w : ℝ) (b : ℝ) (c : ℝ) (L : ℝ) (dx : ℝ)
 def hexPts : Set Space :=
   {!₂[0, b + c, 0], !₂[w, b, 0], !₂[w, -b, 0], !₂[0, -(b + c), 0], !₂[-w, -b, 0], !₂[-w, b, 0],
@@ -873,6 +882,10 @@ theorem goldberg7IXs_fillsSpace {H : ℝ} (hH : 0 < H) (m : ℝ) : FillsSpace (g
 theorem goldberg7X_fillsSpace {w b c L : ℝ} (dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) (m : ℝ) : FillsSpace (goldberg7X w b c L dx m) := by
   sorry
 theorem goldberg7X0_fillsSpace (s t u : ℝ) (hs : 0 < s) (ht : 0 < t) (hu : 0 < u) : FillsSpace (goldberg7X0 s t u) := by
+  sorry
+theorem goldberg7Xdrawn_fillsSpace {h : ℝ} (hh : 0 < h) (m : ℝ) : FillsSpace (goldberg7Xdrawn h m) := by
+  sorry
+theorem goldberg7X0drawn_fillsSpace {h : ℝ} (hh : 0 < h) : FillsSpace (goldberg7X0drawn h) := by
   sorry
 theorem goldberg7XI_fillsSpace {w b c L : ℝ} (dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg7XI w b c L dx) := by
   sorry

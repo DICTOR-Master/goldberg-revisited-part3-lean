@@ -160,8 +160,9 @@ status:
     text (Section 5 and Table 2); the exact shape counts of the halves at
     every slope; that the normal forms of types 2 and 6 to
     9 reach every pentagon of the type; the identification of each rebuilt
-    solid with Goldberg's drawing (7-X-0, 7-XV and 7-XV-0 are our
-    reconstructions; 7-XVIII and 7-XVIII-0 follow our reading of the cell
+    solid with Goldberg's drawing (7-XV and 7-XV-0 are our
+    reconstructions, and so is goldberg7X0, while 7-X and 7-X-0 as drawn
+    read the pentagon from the drawings by its affine shape; 7-XVIII and 7-XVIII-0 follow our reading of the cell
     of Goldberg's 1981 paper).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -214,8 +215,9 @@ fidelity:
     goldberg7IXs_fillsSpace) are proved on fixed symmetric members
     (a2 = 3/8, b1 = -1/4, b2 = 5/8, l = 1/2; e = 1/2; D = π/2), 7-IV-s on
     the members b1 = 1/2; 7-II-s also on every symmetric base
-    (goldberg7IIs_symmetric). (3) 7-X-0, 7-XV and
-    7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading
+    (goldberg7IIs_symmetric). (3) 7-X-0 (goldberg7X0), 7-XV and
+    7-XV-0 are our reconstructions, and 7-X and 7-X-0 are also stated as
+    Goldberg drew them (goldberg7Xdrawn, goldberg7X0drawn); 7-XVIII and 7-XVIII-0 follow our reading
     of the cell of Goldberg 1981. (4) A theorem may cover a class and its -0
     form (7-II-s, 7-III-s, 7-IX-s, 7-XII, 7-XV, 7-XX). (5) FillsSpace allows
     any isometries, reflections included. (6) Members are covered up to
@@ -354,7 +356,17 @@ alignment:
       lean: "GoldbergRevisited.Heptahedra.goldberg7X0_fillsSpace"
       module: "Challenge"
       status: "proved"
-      note: "7-X-0 (our reconstruction)."
+      note: "7-X-0, our earlier reconstruction on a type-1 pentagon (not the pentagon of Goldberg's drawing; see goldberg7X0drawn)."
+    - source: "#135 Theorem 1, 7-X as drawn"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7Xdrawn_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-X as Goldberg drew it: the right prism of height h on the symmetric type-3 pentagon (t3 at e = 1/2), halved by the plane m x + z = h/2 through its 2-fold axis; 7-X exactly when m > h; the theorem holds for every m."
+    - source: "#135 Theorem 1, 7-X-0 as drawn"
+      lean: "GoldbergRevisited.Heptahedra.goldberg7X0drawn_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "7-X-0 as Goldberg drew it: the same prism halved by the plane through its axis and the corners (-1/2, -sqrt3/2, h), (1/2, -sqrt3/2, 0) (m = h)."
     - source: "#135 Theorem 1, 7-XI"
       lean: "GoldbergRevisited.Heptahedra.goldberg7XI_fillsSpace"
       module: "Challenge"

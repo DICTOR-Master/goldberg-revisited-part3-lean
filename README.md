@@ -10,7 +10,7 @@ in the normal forms and parameter ranges stated below, with the exact convex ran
 7-XXXV, most of them infinite families, with constructions in the text for all but the pentagonal prisms 7-I to 7-IX,
 which he bases on the plane-filling pentagons of Kershner and of Richard E. James III (1975; Goldberg's "type 9", type
 10 in the current numbering; see Schattschneider, Math. Mag. 51 (1978) 29–44), and 7-X-0, 7-XV and 7-XV-0, for which his
-text gives no construction: these three are our reconstructions. New: a machine-checked proof that **each of the fifty-six symbols fills space, for all parameters in the stated
+text gives no construction: these three are our reconstructions. 7-X and 7-X-0 are also stated as he drew them (`goldberg7Xdrawn`, `goldberg7X0drawn`): both drawings show one prism, on the symmetric type-3 pentagon (read from the drawings by its affine shape), and `goldberg7X0` is our earlier reconstruction on a type-1 pentagon, not the drawn one. New: a machine-checked proof that **each of the fifty-six symbols fills space, for all parameters in the stated
 ranges** (7-III-s and 7-IX-s on one fixed symmetric member each, 7-IV-s on the symmetric members b₁ = 1/2), in the normal forms stated below (the
 pentagonal prisms 7-II to 7-IX as right prisms; 7-I right or inclined; inclined 7-II leaning along or across the glide
 axis of its tiling), under the strict definition of filling
@@ -67,7 +67,9 @@ planes), in free parameters, and `FillsSpace P` is Part I's predicate, unchanged
 | `goldberg7IX_fillsSpace` | Proposition 2, 7-IX: prisms over James's pentagon, w = tan(D/4), for every w with w² + 4w − 1 > 0 and 1 − w − w² > 0, that is √5 − 2 < w < (√5 − 1)/2, and the pentagon convex (hw1, hw2, hc; hc holds on the whole range, `t9_convex`) |
 | `goldberg7IXs_fillsSpace` | 7-IX-s on the fixed symmetric member D = π/2 (w = √2 − 1), every slope m (7-IX-s-0 at m = ±H/2, ±H) |
 | `goldberg7X_fillsSpace` | 7-X: the prism of height L over the house pentagon (corners (±w, 0), (±w, b), (0, b + c)), upper base shifted by dx along x, cut by the plane z − m x = L/2 − m dx/2 through its centre. For m > 0 the plane meets the lower and upper bases on the lines at x = −δ and x = +δ from their axes (x = 0 and x = dx), δ = L/(2m) − dx/2. Unshifted (dx = 0): δ = L/(2m), and the half is 7-X exactly when m w > L/2; for 0 < m w < L/2 the plane meets only the side walls and the half is 7-I-s on the house pentagon. Shifted: 7-X exactly when 0 < |δ| < w; at δ = 0 (dx = L/m) both lines pass through the ridge corner, the cut takes a quadrilateral half of each base and the half has six faces; for |δ| > w it is 7-I-s. m < 0 gives the mirror images. The theorem holds for every m and dx |
-| `goldberg7X0_fillsSpace` | 7-X-0 (our reconstruction) |
+| `goldberg7X0_fillsSpace` | 7-X-0, our earlier reconstruction on a type-1 pentagon (not the pentagon of Goldberg's drawing; see `goldberg7X0drawn_fillsSpace`) |
+| `goldberg7Xdrawn_fillsSpace` | 7-X as Goldberg drew it: the right prism of height h on the symmetric type-3 pentagon (`t3` at e = 1/2), halved by the plane m x + z = h/2 through its 2-fold axis; 7-X exactly when m > h. The theorem holds for every m |
+| `goldberg7X0drawn_fillsSpace` | 7-X-0 as Goldberg drew it: the same prism halved by the plane through its axis and the corners (−1/2, −√3/2, h), (1/2, −√3/2, 0) (m = h) |
 | `goldberg7XI_fillsSpace` | 7-XI |
 | `goldberg7XII_fillsSpace` | 7-XII (0 < t < b) and 7-XII-0 (t = b) |
 | `goldberg7XIII_fillsSpace` | 7-XIII |
@@ -152,7 +154,7 @@ not Lean; the library module `ColumnsProp5` proves the Proposition 5(b) prisms a
 and text (Section 5 and Table 2 of the paper, by exact computation); the exact shape counts of the halves at every
 slope; that the normal forms of types 2 and 6 to 9 reach
 every pentagon of the type; the identification of each rebuilt solid with Goldberg's drawing (Table 1 and Section 5 give
-the reading; 7-X-0, 7-XV and 7-XV-0 are our reconstructions; 7-XVIII and 7-XVIII-0 follow our reading of the cell of
+the reading; 7-XV and 7-XV-0 are our reconstructions, and so is `goldberg7X0`, while 7-X and 7-X-0 as drawn read the pentagon from the drawings by its affine shape; 7-XVIII and 7-XVIII-0 follow our reading of the cell of
 Goldberg's 1981 paper). FillsSpace allows any isometries, reflections included.
 
 The theorems for 7-II (right, symmetric halves and inclined), 7-VI, 7-VII, 7-VIII and 7-IX assume that the pentagon is

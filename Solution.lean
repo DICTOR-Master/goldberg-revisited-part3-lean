@@ -6,6 +6,7 @@ public import GoldbergRevisited.Basic
 public import GoldbergRevisited.Hepta7I
 public import GoldbergRevisited.Hepta7II
 public import GoldbergRevisited.Hepta7III
+public import GoldbergRevisited.Hepta7XDrawn
 public import GoldbergRevisited.Hepta7IIIC
 public import GoldbergRevisited.Hepta7IIIs
 public import GoldbergRevisited.Hepta7IIi
@@ -68,7 +69,7 @@ right prisms over every convex pentagon of the type in a normal form (7-I also i
 across the glide axis of its tiling, types 3 and 4 also turned and scaled in the plane about a corner; 7-II-s over every symmetric type-2 base); the forms with suffix -0, -1, -2
 and -s-0 are members of the family theorems or have their own. Version 2 adds Proposition 3 (columns, every convex
 polygon) and the exact convex ranges of the normal forms of types 2 and 6 to 9 (`t2_convex_iff` ... `t9_convex`). 7-X-0, 7-XV and 7-XV-0 are reconstructions (the text gives no
-construction for them). The definitions block begins with the Part I and Part II definitions, unchanged, because the
+construction for them); 7-X and 7-X-0 are also stated as Goldberg drew them (`goldberg7Xdrawn`, `goldberg7X0drawn`). The definitions block begins with the Part I and Part II definitions, unchanged, because the
 Part III statements use `Space`, `FillsSpace` and helpers from them.
 -/
 
@@ -140,6 +141,12 @@ theorem goldberg7X_fillsSpace {w b c L : ℝ} (dx : ℝ) (hw : 0 < w) (hb : 0 < 
 
 theorem goldberg7X0_fillsSpace (s t u : ℝ) (hs : 0 < s) (ht : 0 < t) (hu : 0 < u) : FillsSpace (goldberg7X0 s t u) := by
   apply _root_.GoldbergRevisited.goldberg7X0_fillsSpace <;> assumption
+
+theorem goldberg7Xdrawn_fillsSpace {h : ℝ} (hh : 0 < h) (m : ℝ) : FillsSpace (goldberg7Xdrawn h m) := by
+  apply _root_.GoldbergRevisited.goldberg7Xdrawn_fillsSpace <;> assumption
+
+theorem goldberg7X0drawn_fillsSpace {h : ℝ} (hh : 0 < h) : FillsSpace (goldberg7X0drawn h) := by
+  apply _root_.GoldbergRevisited.goldberg7X0drawn_fillsSpace <;> assumption
 
 theorem goldberg7XI_fillsSpace {w b c L : ℝ} (dx : ℝ) (hw : 0 < w) (hb : 0 < b) (hc : 0 < c) (hL : 0 < L) : FillsSpace (goldberg7XI w b c L dx) := by
   apply _root_.GoldbergRevisited.goldberg7XI_fillsSpace <;> assumption

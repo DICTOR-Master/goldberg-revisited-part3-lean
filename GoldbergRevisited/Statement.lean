@@ -1025,6 +1025,16 @@ def goldberg7X0 (s t u : ℝ) : Set Space :=
 end
 
 section
+variable (h : ℝ)
+/-- **Goldberg's 7-X as drawn** (`m > h`; the drawings of 7-X and 7-X-0 show the same prism): the half of the right
+prism on the symmetric type-3 pentagon (`t3` at `e = 1/2`) below the plane `m x + z = h/2` through its 2-fold axis -/
+def goldberg7Xdrawn (m : ℝ) : Set Space := t3 (1 / 2) h ∩ {z | inner ℝ (!₂[m, 0, 1] : Space) z ≤ h / 2}
+/-- **Goldberg's 7-X-0 as drawn**: the same prism halved by the plane through its axis and the corners
+`(-1/2, -√3/2, h)` and `(1/2, -√3/2, 0)` (`m = h`) -/
+def goldberg7X0drawn : Set Space := goldberg7Xdrawn h h
+end
+
+section
 variable (w : ℝ) (b : ℝ) (c : ℝ) (L : ℝ) (dx : ℝ)
 /-- the twelve corners of the hexagonal prism -/
 def hexPts : Set Space :=
