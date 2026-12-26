@@ -1,7 +1,6 @@
 module
 
-public import GoldbergRevisited.HeptaHex
-public import GoldbergRevisited.Hepta7III
+public import GoldbergRevisited.Hepta7IIIs
 
 @[expose] public section
 
@@ -23,8 +22,8 @@ give slopes `m` from 1.5 h to 3.3 h, all in the 7-X range `m > h` below. That pe
 `e = 1/2` (`t3Pts`), with its mirror `x = 0` and its apex at the origin.
 
 The right prism `t3 (1/2) h` has the half-turn `sigA h 0 : (x, y, z) ↦ (-x, y, h - z)` about the line `x = 0`, `z = h/2`.
-Every plane `m x + z = h/2` through that line halves the prism into two congruent space-fillers (`fillsSpace_half`, with
-`goldberg7III_fillsSpace`). Computed exactly (the study's x7x_exact.py, frame `(x, y/√3, z)`): `m = h`, the plane through
+Every plane `m x + z = h/2` through that line halves the prism into two congruent space-fillers (`t3Half_fillsSpace` of
+`Hepta7IIIs`, the lemma behind 7-III-s). Computed exactly (the study's x7x_exact.py, frame `(x, y/√3, z)`): `m = h`, the plane through
 the corners `(-1/2, -√3/2, h)` and `(1/2, -√3/2, 0)`, gives 9 corners, 14 edges, faces 3 pentagons, 1 quadrilateral and 3
 triangles (Goldberg's 7-X-0, F22); every `m > h` gives 10 corners, 15 edges, 3 pentagons, 3 quadrilaterals and 1 triangle
 (Goldberg's 7-X, F20); `2h/3 < m < h` gives octahedra and `m < 2h/3` the truncated prisms 7-III-s.
@@ -37,34 +36,6 @@ open Set
 section Type3Half
 
 variable {h : ℝ}
-
-/-- picks the listed corner of the type-3 prism equal to the goal's point -/
-macro "pick_t3" : tactic => `(tactic| (
-  simp only [t3Pts, mem_insert_iff, mem_singleton_iff, true_or, or_true]
-  all_goals repeat (first
-    | (left; ext i; fin_cases i <;> simp [isoR_coord, halfTurnY, dL] <;> ring1)
-    | right)
-  all_goals (ext i; fin_cases i <;> simp [isoR_coord, halfTurnY, dL] <;> ring1)))
-
-theorem sigA_t3_sub : sigA h 0 '' t3 (1 / 2) h ⊆ t3 (1 / 2) h := by
-  rw [t3, image_hull]
-  apply convexHull_min _ (convex_convexHull ℝ _)
-  rintro _ ⟨v, hv, rfl⟩
-  simp only [t3Pts, mem_insert_iff, mem_singleton_iff] at hv
-  apply subset_convexHull
-  rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp only [t3Pts, sigA] <;> pick_t3
-
-/-- **every plane through the 2-fold axis halves the symmetric type-3 prism into space-fillers** -/
-theorem t3Half_fillsSpace (hh : 0 < h) (m : ℝ) :
-    FillsSpace (t3 (1 / 2) h ∩ {z | inner ℝ (!₂[m, 0, 1] : Space) z ≤ h / 2}) := by
-  have hQ : FillsSpace (t3 (1 / 2) h) := goldberg7III_fillsSpace (by norm_num) (by norm_num) hh
-  refine fillsSpace_half hQ (isCompact_t3 _ _) (convex_t3 _ _) (sigA h 0)
-    (image_eq_of_invol (sigA_sigA (L := h) 0) sigA_t3_sub) (sigA_sigA (L := h) 0) ?_ (h / 2) ?_
-  · intro h0
-    have := congrArg (fun z : Space => z 2) h0
-    simp at this
-  · intro z; simp [inner3, sigA, isoR_coord, halfTurnY, dL]; ring
 
 variable (h)
 
@@ -80,10 +51,10 @@ variable {h}
 
 /-- for every slope `m` (Goldberg's 7-X is `m > h`) -/
 theorem goldberg7Xdrawn_fillsSpace (hh : 0 < h) (m : ℝ) : FillsSpace (goldberg7Xdrawn h m) :=
-  t3Half_fillsSpace hh m
+  t3Half_fillsSpace hh (fun h => one_ne_zero h.2) (by ring)
 
 theorem goldberg7X0drawn_fillsSpace (hh : 0 < h) : FillsSpace (goldberg7X0drawn h) :=
-  t3Half_fillsSpace hh h
+  t3Half_fillsSpace hh (fun h => one_ne_zero h.2) (by ring)
 
 end Type3Half
 
